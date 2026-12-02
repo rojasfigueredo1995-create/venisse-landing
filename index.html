@@ -15,7 +15,7 @@ window.TIENDY_CONFIG = {
   BASE: "https://www.tiendy.com.py/api/storefront/v1",
   SLUGS: {},
   /* Código fijo de cada producto en Tiendy: se completa cuando la tienda esté creada. */
-  IDS: { mask: "cmx5axtwu00237t6h25nq0rc3" },
+  IDS: { mask: "cmx5axtwu00237t6h25nq0rc3", "bump-cepillo": "cmx5kt4rj006hc7ouotxut2rf" },
   /* WhatsApp de la tienda para los botones de la página. Vacío = usa el número cargado en la tienda de Tiendy. */
   WA: "0974137787",
   /* Opiniones: solo capturas reales del WhatsApp de la tienda. Nunca el número ni el apellido. Vacío = la sección no aparece. */
@@ -966,6 +966,16 @@ footer .flinks a{color:#fff;font-size:14px;text-decoration:underline}
 .bbadge{background:var(--ink)!important;color:#fff!important;font-weight:700!important;font-size:11px!important;letter-spacing:.07em;text-transform:uppercase;padding:5px 11px!important;border-radius:999px!important}
 .bbadge.b3{background:var(--cta)!important;color:var(--cta-ink)!important}
 .bsave{display:inline-block;font-weight:700;color:var(--cta-ink);background:var(--cta);border-radius:6px;padding:3px 7px;line-height:1.3;white-space:nowrap}
+.bump .bimg.hasv{aspect-ratio:1/1}
+.bump .bimg video{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.bump .bimg .bpk{position:absolute;left:12px;bottom:12px;width:78px;height:78px;border-radius:14px;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.28);object-fit:cover;background:#fff}
+.bump .bimg .bcap{position:absolute;left:102px;right:12px;bottom:12px;color:#fff;font-size:13.5px;font-weight:600;line-height:1.3;text-shadow:0 1px 8px rgba(0,0,0,.75)}
+.bump .bimg.hasv::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,rgba(0,0,0,.5));pointer-events:none}
+.bump .bimg.hasv .bpk,.bump .bimg.hasv .bcap{z-index:1}
+.bump .bptk{font-size:12px!important;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)!important}
+.bump .bpt{display:flex;gap:9px;align-items:flex-start;font-size:14.5px!important;line-height:1.4}
+.bump .bpt::before{content:"✓";font-weight:700;flex:none}
+@media (min-width:700px){.bump .bimg.hasv{aspect-ratio:auto}}
 /* ---------- Venisse: logo y títulos ---------- */
 @font-face{font-family:"Cormorant Garamond";src:url(cormorant-600.woff2) format("woff2");font-weight:600;font-display:swap}
 .logo{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:38px!important;letter-spacing:.2px;line-height:1}
@@ -1027,12 +1037,13 @@ const BEST=RANK.slice(0,2);
 const NEW=RANK.slice(2);
 const HOOK={"mask": {"h": "Se nota desde el primer uso", "s": "Mascarilla de biocolágeno para líneas, arrugas y piel apagada. La recibís en tu casa y recién ahí pagás."}};
 const DEPS=["Asunción","Central","Alto Paraguay","Alto Paraná","Amambay","Boquerón","Caaguazú","Caazapá","Canindeyú","Concepción","Cordillera","Guairá","Itapúa","Misiones","Ñeembucú","Paraguarí","Presidente Hayes","San Pedro"];
-const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const XP=[{"id": "cepillo", "name": "Cepillo de masaje facial", "short": "Cepillo de masaje facial", "cat": "mascarillas", "price": 149000, "cmp": 289000}];
+const byId=Object.fromEntries(P.concat(XP).map(p=>[p.id,p]));
 /* rutina de cada producto: para qué sirve, zona, cuándo, con qué se combina */
 const RUT={"mask": {"para": "Para una piel más lisa, firme y luminosa desde el primer uso.", "zona": "Rostro, sobre la piel limpia y seca", "cuando": "Todos los días o día de por medio, de 1 a 2 horas", "comp": [], "motivo": "Mascarilla de biocolágeno"}};
 const HOMEIMG={"hero": "hero-venisse.jpg", "banner1": "mask-5.jpg", "banner2": "mask-4.jpg", "best": "mask-2.jpg", "nov": "mask-3.jpg"};
 const PACKIMG={};
-const IMGN={"mask": 6};
+const IMGN={"mask": 6, "cepillo": 1};
 const CONT={"mask": {"aud": "Pensada para mujeres adultas", "q": "¿Qué es una mascarilla de biocolágeno?", "ctx": "Es una lámina húmeda con colágeno que se pone sobre el rostro limpio. Mientras está puesta, la piel absorbe la hidratación. Cuando se seca y se vuelve transparente, ya se puede retirar.", "a": 0, "zk": "Cómo se usa", "zt": "Sobre el rostro limpio, de 1 a 2 horas", "zp": "Viene en dos partes: una para arriba y otra para abajo. Sacá las láminas protectoras, acomodala con las manos y dejala actuar. Al retirarla, masajeá lo que queda sobre la piel.", "b": 0, "et": "El cambio se ve desde el primer uso", "ep": "Al retirarla, la piel se ve más hidratada, lisa y luminosa, y las líneas de expresión se notan menos. Con el uso constante la piel se mantiene firme y con buen aspecto. Cada piel es distinta y los resultados varían.", "c": 0, "faq": []}};
 const RUTINAS=[{"t": "Tu momento del día", "i": "Te la ponés, descansás y la retirás cuando se vuelve transparente.", "ids": ["mask"]}];
 
@@ -2051,8 +2062,8 @@ function rerenderKeep(){ const y=window.scrollY; route(); window.scrollTo(0,y); 
 let bump=false, form={};
 function lineTotal(l){ return l.special!=null? l.special : packPrice(byId[l.id],l.n); }
 function cartTotal(){ return cart.reduce((a,l)=>a+lineTotal(l),0) + (bump&&BUMP.id?BUMP.price:0); }
-const BUMPS={};
-const BUMP_FOR={};
+const BUMPS={"cepillo": {"n": "Cepillo de masaje facial · Precio especial en tu pedido", "why": "Un masaje suave de pocos minutos para sumar a tu rutina.", "pk": "Para qué sirve", "pts": ["Para masajear el rostro con pasadas suaves, de abajo hacia arriba.", "Se usa en seco, sobre la piel limpia, antes de ponerte la mascarilla.", "Cerdas suaves y forma curva que sigue el rostro. Se usa con una sola mano."], "vid": "cepillo-uso", "cap": "Así se usa: pasadas suaves hacia arriba", "ap": "Precio normal"}};
+const BUMP_FOR={"mask": "cepillo"};
 /* Una oferta solo se ofrece si su producto sigue a la venta y, con la tienda conectada, si la oferta existe en la tienda. */
 function bumpOk(b){ if(!byId[b]) return false; try{ if(typeof TDS!=="undefined"&&TDS.ready&&!TDS.map["bump-"+b]) return false; }catch(e){} return true; }
 function bumpPick(){ const ids=cart.map(l=>l.id); for(const l of cart){ const b=BUMP_FOR[l.id]; if(b&&!ids.includes(b)&&bumpOk(b)) return b; } return Object.keys(BUMPS).find(b=>!ids.includes(b)&&bumpOk(b))||null; }
@@ -2082,14 +2093,15 @@ function viewCheckout(app){
     /* Oferta del pedido: grande y clara. Los dos precios son reales: lo que sale comprado aparte y lo que sale sumado a este pedido. */
     const bl=el("label","bump"); bl.htmlFor="cBump"; bl.classList.toggle("on",bump);
     bl.append(el("span","bk","OFERTA SOLO EN ESTE PEDIDO"));
-    const th=el("span","bimg"); { const im=el("img"); im.alt=nm; if(typeof sceneInto==="function"&&PACKS.has(bid)) sceneInto(im,bid,"card",0,0,true); else im.src=bid+"-0.jpg"; th.append(im); }
+    const th=el("span","bimg"); { const im=el("img"); im.alt=nm; if(typeof sceneInto==="function"&&PACKS.has(bid)) sceneInto(im,bid,"card",0,0,true); else im.src=bid+"-0.jpg"; const bv=BUMPS[bid].vid; if(bv){ const v=el("video"); v.muted=true; v.loop=true; v.autoplay=true; v.playsInline=true; ["muted","loop","autoplay","playsinline"].forEach(a=>v.setAttribute(a,"")); v.preload="metadata"; v.poster=bv+".jpg"; v.src=bv+".mp4"; v.setAttribute("aria-label",BUMPS[bid].cap||nm); th.classList.add("hasv"); im.className="bpk"; th.append(v,im); if(BUMPS[bid].cap) th.append(el("span","bcap",BUMPS[bid].cap)); const pl=()=>{ const q=v.play(); if(q&&q.catch) q.catch(()=>{}); }; setTimeout(pl,60); } else th.append(im); }
     if(ahorro>0) th.append(el("span","bsave","Ahorrás "+gs(ahorro)));
     const tx=el("span","btx");
     const t=el("b"); t.append(document.createTextNode("Sumá "+nm+" por solo "), el("strong",null,gs(BUMP.price))); tx.append(t);
     const cmp=el("span","bcmp");
-    { const r1=el("span","r"); r1.append(el("span",null,"Comprándolo aparte"), el("s",null,gs(aparte)));
+    { const r1=el("span","r"); r1.append(el("span",null,BUMPS[bid].ap||"Comprándolo aparte"), el("s",null,gs(aparte)));
       const r2=el("span","r now"); r2.append(el("span",null,"Sumándolo a este pedido"), el("strong",null,gs(BUMP.price))); cmp.append(r1,r2); }
     tx.append(cmp);
+    if(BUMPS[bid].pts){ if(BUMPS[bid].pk) tx.append(el("span","bptk",BUMPS[bid].pk)); BUMPS[bid].pts.forEach(t=>tx.append(el("span","bpt",t))); }
     tx.append(el("span","bwhy",(base?"Combina con tu "+(base.short||base.name)+". ":"")+BUMPS[bid].why+" Te llega en el mismo paquete."));
     const cta=el("span","bcta"), cb=el("input"), ct=el("span"); cb.type="checkbox"; cb.id="cBump"; cb.checked=bump;
     const lab=()=>{ ct.textContent=bump?"✓ Sumado a tu pedido · Tocá para quitarlo":"SÍ, SUMARLO POR "+gs(BUMP.price).toUpperCase(); };
