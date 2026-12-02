@@ -974,6 +974,7 @@ footer .flinks a{color:#fff;font-size:14px;text-decoration:underline}
 .bopt .bmid .bqty{flex-basis:100%;font-size:13px;font-weight:600;line-height:1.3;opacity:.82;margin-top:-2px}
 .bdtx b{font-size:15px!important}
 .bdtx ul{font-size:13.5px!important}
+.vnote{margin:10px 0 0;font-size:12.5px;line-height:1.45;opacity:.75;max-width:60ch}
 /* opiniones: todas las capturas ocupan el mismo alto (antes una captura larga dejaba un hueco grande en las demás tarjetas) */
 .opshotw{aspect-ratio:620/338;align-items:stretch!important}
 .opshot{width:100%!important;height:100%!important;object-fit:cover;object-position:center bottom}
@@ -2069,10 +2070,11 @@ function viewProduct(app,id){
 /* Videos propios de cada producto. Se muestran solos cuando existen los archivos
    {id}-v1.mp4, {id}-v2.mp4 … (hasta 6) en la misma carpeta que las fotos. Sin archivos, la sección no aparece. */
 const VIDS={"mask": 10};
+const VIDNOTE={};
 function videoRail(app,p,ord){
   const N=VIDS[p.id]||0; if(!N) return;
   const i=ilSec(app,"En video","Mirá cómo la usan",null); const s=i.closest("section"); s.classList.add("vsec","on");
-  const r=el("div","vrail"); i.append(r); const hint=el("p","vhint","Tocá un video para verlo. Deslizá para ver más."); hint.hidden=N<2; i.append(hint);
+  const r=el("div","vrail"); i.append(r); const hint=el("p","vhint","Tocá un video para verlo. Deslizá para ver más."); hint.hidden=N<2; i.append(hint); if(VIDNOTE[p.id]) i.append(el("p","vnote",VIDNOTE[p.id]));
   for(let q=1;q<=N;q++){ const k=ord?ord[q-1]:q;
     const v=document.createElement("video"); v.setAttribute("playsinline",""); v.playsInline=true; v.preload="none"; v.poster=p.id+"-v"+k+".jpg"; v.setAttribute("aria-label","Video "+k+": "+(p.short||p.name));
     const c=el("div","vcard"); const b=el("button","vplay"); b.type="button"; b.setAttribute("aria-label","Reproducir video "+k);
@@ -2102,7 +2104,7 @@ const BUMPS={"cepillo": {"n": "Cepillo de masaje facial · Precio especial en tu
 const BUMP_FOR={"mask": "cepillo"};
 /* Una oferta solo se ofrece si su producto sigue a la venta y, con la tienda conectada, si la oferta existe en la tienda. */
 function bumpOk(b){ if(!byId[b]) return false; try{ if(typeof TDS!=="undefined"&&TDS.ready&&!TDS.map["bump-"+b]) return false; }catch(e){} return true; }
-function bumpPick(){ const ids=cart.map(l=>l.id).concat(cart.map(l=>(giftOf(l.id,l.n)||{}).id).filter(Boolean)); for(const l of cart){ const b=BUMP_FOR[l.id]; if(b&&!ids.includes(b)&&bumpOk(b)) return b; } return Object.keys(BUMPS).find(b=>!ids.includes(b)&&bumpOk(b))||null; }
+function bumpPick(){ const ids=cart.map(l=>l.id).concat(cart.map(l=>(giftOf(l.id,l.n)||{}).id).filter(Boolean)); for(const l of cart){ const b=BUMP_FOR[l.id]; if(b&&!ids.includes(b)&&bumpOk(b)) return b; } return Object.keys(BUMPS).find(b=>!ids.includes(b)&&bumpOk(b))||Object.keys(BUMPS).find(b=>cart.some(l=>l.id===b)&&bumpOk(b))||Object.keys(BUMPS).find(b=>bumpOk(b))||null; }
 function bumpBase(){ const l=cart.find(l=>BUMP_FOR[l.id]===bumpPick()); return l?byId[l.id]:null; }
 /* Precio de la oferta: el que tiene ese producto en la tienda (así la página nunca muestra otro precio que el que se cobra);
    si la tienda todavía no respondió, el de esta lista. Las ofertas solo se muestran en el checkout, sobre un pedido ya armado. */
@@ -2132,7 +2134,7 @@ function viewCheckout(app){
     const th=el("span","bimg"); { const im=el("img"); im.alt=nm; if(typeof sceneInto==="function"&&PACKS.has(bid)) sceneInto(im,bid,"card",0,0,true); else im.src=bid+"-0.jpg"; const bv=BUMPS[bid].vid; if(bv){ const v=el("video"); v.muted=true; v.loop=true; v.autoplay=true; v.playsInline=true; ["muted","loop","autoplay","playsinline"].forEach(a=>v.setAttribute(a,"")); v.preload="metadata"; v.poster=bv+".jpg"; v.src=bv+".mp4"; v.setAttribute("aria-label",BUMPS[bid].cap||nm); th.classList.add("hasv"); im.className="bpk"; th.append(v,im); if(BUMPS[bid].cap) th.append(el("span","bcap",BUMPS[bid].cap)); const pl=()=>{ const q=v.play(); if(q&&q.catch) q.catch(()=>{}); }; setTimeout(pl,60); } else th.append(im); }
     if(ahorro>0) th.append(el("span","bsave","Ahorrás "+gs(ahorro)));
     const tx=el("span","btx");
-    const t=el("b"); t.append(document.createTextNode("Sumá "+nm+" por solo "), el("strong",null,gs(BUMP.price))); tx.append(t);
+    const t=el("b"); t.append(document.createTextNode("Sumá "+((cart.some(l=>l.id===bid||(giftOf(l.id,l.n)||{}).id===bid))?(/^(crema|mascarilla)/i.test(nm)?"otra ":"otro "):"")+nm+" por solo "), el("strong",null,gs(BUMP.price))); tx.append(t);
     const cmp=el("span","bcmp");
     { const r1=el("span","r"); r1.append(el("span",null,BUMPS[bid].ap||"Comprándolo aparte"), el("s",null,gs(aparte)));
       const r2=el("span","r now"); r2.append(el("span",null,"Sumándolo a este pedido"), el("strong",null,gs(BUMP.price))); cmp.append(r1,r2); }
