@@ -26,7 +26,7 @@ window.TIENDY_CONFIG = {
     { a: "Clienta de Venisse", f: "19 de noviembre de 2026", t: "Confirmo mi pedido", k: "Pidió", p: "Mascarilla de biocolágeno Venisse", pid: "mask", img: "op-vn1.jpg", w: 620, h: 338 },
     { a: "Clienta de Venisse", f: "18 de noviembre de 2026", t: "Gracis", k: "Pidió", p: "Mascarilla de biocolágeno Venisse", pid: "mask", img: "op-vn2.jpg", w: 620, h: 437 },
     { a: "Clienta de Venisse", f: "17 de noviembre de 2026", t: "Confirmó mi pedido", k: "Pidió", p: "Mascarilla de biocolágeno Venisse", pid: "mask", img: "op-vn3.jpg", w: 620, h: 338 },
-    { a: "Clienta de Venisse", f: "4 de noviembre de 2026", t: "CONFIRMO MI PEDIDO. Gracias", k: "Pidió", p: "Mascarilla de biocolágeno Venisse", pid: "mask", img: "op-vn4.jpg", w: 620, h: 688 },
+    { a: "Clienta de Venisse", f: "4 de noviembre de 2026", t: "CONFIRMO MI PEDIDO", k: "Pidió", p: "Mascarilla de biocolágeno Venisse", pid: "mask", img: "op-vn4.jpg", w: 620, h: 252 },
     { a: "Clienta de Venisse", f: "31 de octubre de 2026", t: "Confirmo me pedido", k: "Pidió", p: "Mascarilla de biocolágeno Venisse", pid: "mask", img: "op-vn5.jpg", w: 620, h: 338 }
   ],
   /* Ruleta: se enciende cuando existan los cupones en Tiendy y la planilla de registro. */
@@ -974,6 +974,10 @@ footer .flinks a{color:#fff;font-size:14px;text-decoration:underline}
 .bopt .bmid .bqty{flex-basis:100%;font-size:13px;font-weight:600;line-height:1.3;opacity:.82;margin-top:-2px}
 .bdtx b{font-size:15px!important}
 .bdtx ul{font-size:13.5px!important}
+/* opiniones: todas las capturas ocupan el mismo alto (antes una captura larga dejaba un hueco grande en las demás tarjetas) */
+.opshotw{aspect-ratio:620/338;align-items:stretch!important}
+.opshot{width:100%!important;height:100%!important;object-fit:cover;object-position:center bottom}
+.opshot.fit{object-fit:contain;object-position:center}
 /* botones chicos del carrito y del pedido: más fáciles de tocar */
 .rmx{min-width:38px!important;min-height:38px!important}
 .sh a{display:inline-block;padding:10px 0 10px 12px}
@@ -1631,7 +1635,7 @@ function opinSec(pid){
   const g=el("div","oprail"); g.tabIndex=0; g.setAttribute("role","group"); g.setAttribute("aria-label","Opiniones de clientas. Deslizá o usá las flechas.");
   L.forEach(o=>{ const c=el("figure","opcard");
     const f=el("p","opfrom"); f.innerHTML=WAICO; f.append(document.createTextNode("Mensaje de WhatsApp"+(o.f?" · "+o.f:""))); c.append(f);
-    if(o.img){ const sh=el("div","opshotw"), im=el("img","opshot"); im.src=o.img; im.alt="Captura de WhatsApp. Escribió: "+o.t; im.loading="lazy"; im.decoding="async"; if(o.w&&o.h){ im.width=o.w; im.height=o.h; } sh.append(im); c.append(sh); c.append(el("blockquote","opbub",o.t)); } else c.append(el("blockquote","opbub",o.t));
+    if(o.img){ const sh=el("div","opshotw"), im=el("img","opshot"); im.src=o.img; im.alt="Captura de WhatsApp. Escribió: "+o.t; im.loading="lazy"; im.decoding="async"; if(o.w&&o.h){ im.width=o.w; im.height=o.h; if(o.h/o.w<0.5) im.classList.add("fit"); } sh.append(im); c.append(sh); c.append(el("blockquote","opbub",o.t)); } else c.append(el("blockquote","opbub",o.t));
     if(o.p){ const ab=el("p","opabout"); ab.append(document.createTextNode((o.k||"Sobre")+": "), el("b",null,o.p)); c.append(ab); }
     const w=el("figcaption","opwho"), t2=el("div"), av=el("span","opav"); av.setAttribute("aria-hidden","true");
     if(o.n){ av.textContent=o.n.trim().charAt(0).toUpperCase(); t2.append(el("b",null,o.n)); if(o.c) t2.append(el("span",null,o.c)); }
