@@ -1128,7 +1128,9 @@ function tdItems(){
   const lines=cart.map(l=>({id:l.id,tone:l.tone,n:l.n})); if(bump&&BUMP.id&&TDS.map["bump-"+BUMP.id]) lines.push({id:"bump-"+BUMP.id,tone:null,n:1});
   if(lines.some(l=>!TDS.map[l.id])) return null;
   /* El regalo del pack viaja como una línea más del pedido: la tienda lo cobra dentro del combo (precio del pack) y queda anotado en el pedido. */
-  { const gq={}; cart.forEach(l=>{ const g=typeof giftOf==="function"&&giftOf(l.id,l.n); if(g&&g.td&&TDS.map[g.td]) gq[g.td]=(gq[g.td]||0)+(g.q||1); }); Object.keys(gq).forEach(k=>lines.push({id:k,tone:null,n:gq[k]})); }
+  /* Si dos packs del carrito llevan el mismo regalo, la tienda arma un solo combo con ese producto: se manda la cantidad menor, así nunca cobra un regalo.
+     TDS.noGift: carrito para el que la tienda cotizó más caro con el regalo que sin él (no se manda). */
+  { const gq={}, sg=JSON.stringify(cart.map(l=>[l.id,l.n])); if(TDS.noGift!==sg){ cart.forEach(l=>{ const g=typeof giftOf==="function"&&giftOf(l.id,l.n); if(g&&g===(GIFTS[l.id]||{})[l.n]&&g.td&&TDS.map[g.td]) gq[g.td]=gq[g.td]==null?(g.q||1):Math.min(gq[g.td],g.q||1); }); Object.keys(gq).forEach(k=>lines.push({id:k,tone:null,n:gq[k]})); } }
   return lines.map(l=>{const it={productId:TDS.map[l.id].productId,quantity:l.n}; const s=skuFor(l.id,l.tone); if(s) it.skuId=s; return it;});
 }
 const tdContents=items=>(items||[]).map(i=>({id:String(i.productId),quantity:i.quantity}));
@@ -1282,12 +1284,15 @@ async function tdSum(S){
     let q=await Q(Object.assign({},base,TDS.ship?{shippingMethodId:TDS.ship}:{}));
     const av=q.availableShippingMethodIds||[];
     if(av.length&&!av.includes(TDS.ship)){ TDS.ship=av[0]; q=await Q(Object.assign({},base,{shippingMethodId:TDS.ship})); }
+    /* Seguro: si con el regalo la tienda cobra más que sin él, el pedido va sin la línea del regalo (nunca se cobra un regalo). */
+    { const gk=Object.keys(TDS.map).filter(k=>k.startsWith("gift-")).map(k=>TDS.map[k].productId);
+      if(base.items.some(i=>gk.includes(i.productId))){ try{ const it0=base.items.filter(i=>!gk.includes(i.productId)); const q0=await Q(Object.assign({},base,{items:it0},TDS.ship?{shippingMethodId:TDS.ship}:{})); if(q0&&typeof q0.total==="number"&&q.total>q0.total){ TDS.noGift=JSON.stringify(cart.map(l=>[l.id,l.n])); base.items=it0; q=q0; } }catch(e){} } }
     if(seq!==tdQuoteSeq||!S.isConnected) return;
     TDS.cpOk=!!(cp&&!cpMsg); if(TDS.cpOk) base.couponCode=cp.code;
     S.querySelectorAll(".row.e,.row.t,.row.q,.stockw").forEach(n=>n.remove());
     const row=(a,b,c)=>{const r=el("div","row "+(c||"q")); r.append(el("span",null,a),el("span",null,b)); S.append(r);};
     /* el valor del regalo no se cuenta como "ahorro": se muestra el mismo ahorro del pack que se ve en el producto */
-    { let gv=0; try{ cart.forEach(l=>{ const g=giftOf(l.id,l.n), m=g&&g.td&&TDS.map[g.td]; if(m) gv+=(Number(m.item.salePrice||m.item.price)||0)*(g.q||1); }); }catch(e){} const sv=(q.bundleSavings||0)-gv; if(sv>0) row("Ahorro por packs","− "+gs(sv)); }
+    { let gv=0; try{ Object.keys(TDS.map).filter(k=>k.startsWith("gift-")).forEach(k=>{ const m=TDS.map[k], i=base.items.find(x=>x.productId===m.productId); if(i) gv+=(Number(m.item.salePrice||m.item.price)||0)*i.quantity; }); }catch(e){} const sv=(q.bundleSavings||0)-gv; if(sv>0) row("Ahorro por packs","− "+gs(sv)); }
     if(q.couponDiscount) row(TDS.cpOk?"Tu premio · "+(cp.row||cp.t):"Cupón","− "+gs(q.couponDiscount));
     else if(TDS.cpOk) row("Tu premio",cp.t);
     if(cpMsg) S.append(el("p","note stockw",cpMsg));
