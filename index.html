@@ -20,7 +20,15 @@ window.TIENDY_CONFIG = {
   /* WhatsApp de la tienda para los botones de la página. Vacío = usa el número cargado en la tienda de Tiendy. */
   WA: "0974137787",
   /* Opiniones: solo capturas reales del WhatsApp de la tienda. Nunca el número ni el apellido. Vacío = la sección no aparece. */
-  OPINIONES: [],
+  /* Opiniones: solo mensajes reales del WhatsApp de la tienda (clientas que pidieron la mascarilla Venisse). Nunca el número ni el apellido.
+     Sin permiso de la clienta, el nombre queda reservado (a). Son confirmaciones de pedido y agradecimientos, no opiniones del producto: se muestran tal cual. */
+  OPINIONES: [
+    { a: "Clienta de Venisse", f: "19 de noviembre de 2026", t: "Confirmo mi pedido", k: "Pidió", p: "Mascarilla de biocolágeno Venisse", pid: "mask" },
+    { a: "Clienta de Venisse", f: "18 de noviembre de 2026", t: "Gracis", k: "Pidió", p: "Mascarilla de biocolágeno Venisse", pid: "mask" },
+    { a: "Clienta de Venisse", f: "17 de noviembre de 2026", t: "Confirmó mi pedido", k: "Pidió", p: "Mascarilla de biocolágeno Venisse", pid: "mask" },
+    { a: "Clienta de Venisse", f: "4 de noviembre de 2026", t: "CONFIRMO MI PEDIDO. Gracias", k: "Pidió", p: "Mascarilla de biocolágeno Venisse", pid: "mask" },
+    { a: "Clienta de Venisse", f: "31 de octubre de 2026", t: "Confirmo me pedido", k: "Pidió", p: "Mascarilla de biocolágeno Venisse", pid: "mask" }
+  ],
   /* Ruleta: se enciende cuando existan los cupones en Tiendy y la planilla de registro. */
   RULETA: { on: true, api: "https://script.google.com/macros/s/AKfycbyGtzrLxhHHbUG4VdVhBksuG9KsOcKSSnv0moT9x578iFHV3DuhXoJvFCQC7CAsbadd-A/exec?t=vn", stackNote: "No se suma a los packs de 2 o 3 unidades.",
     prizes: [
@@ -1608,7 +1616,7 @@ function opinSec(pid){
   let L=((window.TIENDY_CONFIG||{}).OPINIONES||[]).filter(o=>o&&o.t&&(o.n||o.a)); if(!L.length) return null;
   if(pid) L=L.filter(o=>o.pid===pid).concat(L.filter(o=>o.pid!==pid));
   const s=el("section","sec gut opin"); if(!pid) s.id="opiniones";
-  const hd=el("div","ophd"), tx=el("div"); tx.append(el("p","kicker","Chats reales"), el("h2",null,"Lo que nos escriben por WhatsApp"), el("p","lead2","Capturas reales de nuestro chat con clientas de Paraguay."+(L.length>1?" Deslizá para ver más.":"")));
+  const hd=el("div","ophd"), tx=el("div"); tx.append(el("p","kicker","Chats reales"), el("h2",null,"Lo que nos escriben por WhatsApp"), el("p","lead2",(L.every(o=>o.img)?"Capturas reales de nuestro chat con clientas de Paraguay.":"Mensajes reales de nuestro chat con clientas de Paraguay, copiados tal cual.")+(L.length>1?" Deslizá para ver más.":"")));
   const nav=el("div","opnav"), mk=(t,d)=>{ const b=el("button",null); b.type="button"; b.setAttribute("aria-label",t); b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'; return b; };
   const bp=mk("Opinión anterior","M15 5l-7 7 7 7"), bn=mk("Opinión siguiente","M9 5l7 7-7 7"), ct=el("span","opct"); ct.setAttribute("aria-live","polite"); nav.append(bp,ct,bn);
   hd.append(tx); if(L.length>1) hd.append(nav); s.append(hd);
@@ -1627,7 +1635,7 @@ function opinSec(pid){
     const upd=()=>{ const max=g.scrollWidth-g.clientWidth, i=max<=4?0:Math.min(L.length-1,Math.round(g.scrollLeft/step())), end=g.scrollLeft>=max-4; const n=end?L.length:i+1; ct.textContent=n+" / "+L.length; fill.style.width=(n/L.length*100)+"%"; bp.disabled=g.scrollLeft<=4; bn.disabled=end; };
     bp.addEventListener("click",()=>g.scrollBy({left:-step(),behavior:"smooth"})); bn.addEventListener("click",()=>g.scrollBy({left:step(),behavior:"smooth"}));
     let tk=0; g.addEventListener("scroll",()=>{ if(tk) return; tk=requestAnimationFrame(()=>{ tk=0; upd(); }); },{passive:true}); setTimeout(upd,60); }
-  s.append(el("p","opnote","Son capturas reales de nuestro WhatsApp, sin retoques. No mostramos el número ni el apellido de nadie."));
+  s.append(el("p","opnote",(L.every(o=>o.img)?"Son capturas reales de nuestro WhatsApp, sin retoques.":"Son mensajes reales de nuestro WhatsApp, tal como los escribieron.")+" No mostramos el número ni el apellido de nadie."));
   return s;
 }
 function secHead(title,count,link){ const h=el("div","sh"); const t=el("h2",null,title); if(count){const s=el("sup",null,String(count)); t.append(s);} h.append(t); if(link){const a=el("a",null,"Ver todo ›"); a.addEventListener("click",()=>go(link)); h.append(a);} return h; }
