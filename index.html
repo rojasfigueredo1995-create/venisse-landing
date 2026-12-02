@@ -966,6 +966,14 @@ footer .flinks a{color:#fff;font-size:14px;text-decoration:underline}
 .bopt .bpr s{font-size:13px!important}
 .bopt .bpr b{font-size:19px!important;font-weight:700!important;white-space:nowrap}
 @media(min-width:560px){ .bopt{flex-wrap:nowrap} .bopt .bpr{flex:none;margin-left:auto;flex-direction:column!important;align-items:flex-end;border-top:0;padding-top:0;gap:0!important} }
+/* la opción elegida y su detalle forman una sola tarjeta (antes quedaban separadas y con la foto a medio ancho) */
+.bopt[aria-checked="true"]:has(+ .bdet){border-radius:13px 13px 0 0!important;border-bottom:0!important;box-shadow:none!important}
+.bdet{margin-top:-18px!important;border-radius:0 0 13px 13px!important;border-top:1px dashed var(--line)!important;background:var(--soft)!important;padding:14px 12px 16px!important;gap:14px!important;box-shadow:0 10px 22px rgba(0,0,0,.08)}
+.bdimg{border-radius:10px!important}
+@media (max-width:559px){ .bdet{grid-template-columns:1fr!important} .bdimg{max-width:none!important;width:100%} }
+.bopt .bmid .bqty{flex-basis:100%;font-size:13px;font-weight:600;line-height:1.3;opacity:.82;margin-top:-2px}
+.bdtx b{font-size:15px!important}
+.bdtx ul{font-size:13.5px!important}
 /* botones chicos del carrito y del pedido: más fáciles de tocar */
 .rmx{min-width:38px!important;min-height:38px!important}
 .sh a{display:inline-block;padding:10px 0 10px 12px}
@@ -1038,7 +1046,7 @@ h1,h2{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:600!i
 <script>
 (function(){
 /* ---------- datos reales de venisse.store ---------- */
-const P=[{"id": "mask", "name": "Mascarilla de biocolágeno Venisse · 4 unidades", "short": "Mascarilla de biocolágeno", "cat": "mascarillas", "price": 139000, "cmp": 230000, "lead": "Una mascarilla de biocolágeno que hidrata a fondo. Desde el primer uso, la piel se ve más lisa, firme y luminosa, y las líneas de expresión se notan menos.", "checks": ["Se nota desde el primer uso: piel más hidratada, lisa y luminosa.", "Para líneas de expresión y arrugas: la piel hidratada se ve más lisa y firme.", "Colágeno de alta concentración y ácido hialurónico, según la caja.", "4 mascarillas de 40 g por caja. Podés usarla todos los días o día de por medio."], "steps": [["Limpiá y secá tu rostro", "Si usás tónico o sérum, ponelo antes."], ["Aplicá la mascarilla", "Sacá las dos láminas protectoras. Poné primero la parte de arriba y después la de abajo."], ["Dejá actuar de 1 a 2 horas", "Se va secando y se vuelve transparente. Podés usarla a la noche, mientras descansás."], ["Retirá y masajeá", "Sacala con cuidado y masajeá lo que queda sobre la piel."]], "ing": [["Biocolágeno", "Es el ingrediente principal de la mascarilla. La composición completa está en el envase."], ["Ácido hialurónico", "Un ingrediente hidratante muy usado en el cuidado de la piel."], ["Viene en dos partes", "Una para la frente y los pómulos, y otra para la boca y el mentón. Así se adapta mejor a tu rostro."]], "bens": [["Se nota desde el primer uso", "Al retirarla, la piel se ve más hidratada, lisa y con más luz."], ["Líneas y arrugas menos marcadas", "La hidratación profunda rellena la piel y suaviza el aspecto de las líneas de expresión."], ["Elasticidad y firmeza", "Así lo indica la caja. Con el uso constante, la piel se ve más firme."], ["Para piel madura", "Pensada para mujeres de 35, 45, 55 años o más."], ["Usala cuando quieras", "Todos los días o día de por medio, según lo que tu piel necesite."]], "faq": [["¿Cuántas mascarillas trae la caja?", "Cuatro. Cada una pesa 40 g y viene en su sobre cerrado."], ["¿Cada cuánto se usa?", "Podés usarla todos los días o día de por medio."], ["¿Sirve para arrugas y líneas de expresión?", "Sí. Hidrata a fondo, y con la piel bien hidratada las líneas y arrugas se ven menos marcadas."], ["¿Cuándo se nota?", "Desde el primer uso la piel se ve más lisa y luminosa. Con el uso constante el efecto se mantiene. Cada piel es distinta."], ["¿Cuánto tiempo se deja puesta?", "De 1 a 2 horas, hasta que se seca y se vuelve transparente."], ["¿Sirve para piel sensible?", "Probala primero en una zona chica. Si aparece irritación, sacala y no la uses más."], ["¿Cómo viene?", "En su caja original, cerrada. Si llega abierta o dañada, no la uses y escribinos por WhatsApp."]], "note": "Es un producto cosmético. Los resultados varían según cada piel. Si tenés la piel lastimada o una alergia, consultá antes con tu dermatóloga."}];
+const P=[{"id": "mask", "name": "Mascarilla de biocolágeno Venisse · Kit de 4", "short": "Mascarilla de biocolágeno", "cat": "mascarillas", "price": 139000, "cmp": 230000, "lead": "Una mascarilla de biocolágeno que hidrata a fondo. Desde el primer uso, la piel se ve más lisa, firme y luminosa, y las líneas de expresión se notan menos.", "checks": ["Se nota desde el primer uso: piel más hidratada, lisa y luminosa.", "Para líneas de expresión y arrugas: la piel hidratada se ve más lisa y firme.", "Colágeno de alta concentración y ácido hialurónico, según la caja.", "4 mascarillas de 40 g por caja. Podés usarla todos los días o día de por medio."], "steps": [["Limpiá y secá tu rostro", "Si usás tónico o sérum, ponelo antes."], ["Aplicá la mascarilla", "Sacá las dos láminas protectoras. Poné primero la parte de arriba y después la de abajo."], ["Dejá actuar de 1 a 2 horas", "Se va secando y se vuelve transparente. Podés usarla a la noche, mientras descansás."], ["Retirá y masajeá", "Sacala con cuidado y masajeá lo que queda sobre la piel."]], "ing": [["Biocolágeno", "Es el ingrediente principal de la mascarilla. La composición completa está en el envase."], ["Ácido hialurónico", "Un ingrediente hidratante muy usado en el cuidado de la piel."], ["Viene en dos partes", "Una para la frente y los pómulos, y otra para la boca y el mentón. Así se adapta mejor a tu rostro."]], "bens": [["Se nota desde el primer uso", "Al retirarla, la piel se ve más hidratada, lisa y con más luz."], ["Líneas y arrugas menos marcadas", "La hidratación profunda rellena la piel y suaviza el aspecto de las líneas de expresión."], ["Elasticidad y firmeza", "Así lo indica la caja. Con el uso constante, la piel se ve más firme."], ["Para piel madura", "Pensada para mujeres de 35, 45, 55 años o más."], ["Usala cuando quieras", "Todos los días o día de por medio, según lo que tu piel necesite."]], "faq": [["¿Cuántas mascarillas trae cada kit?", "Cuatro. Cada kit es una caja con 4 mascarillas de 40 g, cada una en su sobre cerrado."], ["¿Cada cuánto se usa?", "Podés usarla todos los días o día de por medio."], ["¿Sirve para arrugas y líneas de expresión?", "Sí. Hidrata a fondo, y con la piel bien hidratada las líneas y arrugas se ven menos marcadas."], ["¿Cuándo se nota?", "Desde el primer uso la piel se ve más lisa y luminosa. Con el uso constante el efecto se mantiene. Cada piel es distinta."], ["¿Cuánto tiempo se deja puesta?", "De 1 a 2 horas, hasta que se seca y se vuelve transparente."], ["¿Sirve para piel sensible?", "Probala primero en una zona chica. Si aparece irritación, sacala y no la uses más."], ["¿Cómo viene?", "En su caja original, cerrada. Si llega abierta o dañada, no la uses y escribinos por WhatsApp."]], "note": "Es un producto cosmético. Los resultados varían según cada piel. Si tenés la piel lastimada o una alergia, consultá antes con tu dermatóloga."}];
 const CATS=[{"id": "mascarillas", "name": "Mascarillas"}];
 /* Orden de la tienda. Todavía sin datos de ventas de esta página: no se usa la etiqueta de más vendido. */
 const RANK=["mask"];
@@ -1752,7 +1760,7 @@ function howBuy(app,kick,title){
   i.append(el("p","kicker",kick||"Comprar es fácil y seguro"), el("h2",null,title||"Envío gratis a todo Paraguay y pagás al recibir"));
   i.append(el("p","lead2","No necesitás tarjeta ni pagar por adelantado. Pedís desde tu celular, te confirmamos por WhatsApp y pagás en efectivo cuando el pedido llega a tu casa."));
   const g=el("ol","hbsteps");
-  [["Elegí tu producto y tu pack","1, 2 o 3 unidades: cuantas más llevás, más ahorrás."],["Completá tus datos","Nombre, WhatsApp, ciudad y dirección. Sin tarjeta."],["Te confirmamos por WhatsApp","Te escribimos para confirmar el pedido y coordinar la entrega."],["Recibís y pagás en tu casa","Pagás en efectivo al recibir. El envío no tiene costo."]].forEach(([t,d],k)=>{ const li=el("li"); li.append(el("span","n",String(k+1))); const x=el("div"); x.append(el("b",null,t), el("p",null,d)); li.append(x); g.append(li); });
+  [["Elegí tu producto y tu pack","1, 2 o 3 kits. Cada kit trae 4 mascarillas."],["Completá tus datos","Nombre, WhatsApp, ciudad y dirección. Sin tarjeta."],["Te confirmamos por WhatsApp","Te escribimos para confirmar el pedido y coordinar la entrega."],["Recibís y pagás en tu casa","Pagás en efectivo al recibir. El envío no tiene costo."]].forEach(([t,d],k)=>{ const li=el("li"); li.append(el("span","n",String(k+1))); const x=el("div"); x.append(el("b",null,t), el("p",null,d)); li.append(x); g.append(li); });
   i.append(g);
   const z=el("div","hbzones");
   [["Asunción y Gran Asunción","24 a 48 horas hábiles"],["Interior del país","48 a 72 horas hábiles"],["Cambios","Hasta 30 días, sin uso y cerrado"]].forEach(([t,d])=>{ const x=el("div"); x.append(el("b",null,t), el("span",null,d)); z.append(x); });
@@ -1812,7 +1820,7 @@ function viewHome(app){
   /* 3b. por edad: hablarle a cada clienta */
   { const s=el("section","sec gut age"); s.append(el("p","kicker","Pensado para vos"), el("h2",null,"Tu piel también necesita una pausa."), el("p","lead2","Te mostramos qué es la mascarilla, cómo se usa y qué podés esperar. Todo explicado paso a paso, sin palabras difíciles."));
     const g=el("div","agegrid");
-    [["Desde el primer uso", "Piel más lisa, firme y luminosa", "Una mascarilla de biocolágeno que hidrata a fondo y suaviza el aspecto de líneas y arrugas. La caja trae 4.", ["mask"]]].forEach(([e,t,d,ids,alt])=>{
+    [["Desde el primer uso", "Piel más lisa, firme y luminosa", "Una mascarilla de biocolágeno que hidrata a fondo y suaviza el aspecto de líneas y arrugas. Cada kit trae 4 mascarillas.", ["mask"]]].forEach(([e,t,d,ids,alt])=>{
       { const v=ids.filter(enVenta); if(!v.length) return; if(v.length<ids.length&&alt){ t=alt[0]; d=alt[1]; } ids=v; }
       const c=el("article","agecard"); c.append(el("span","ae",e), el("h3",null,t), el("p",null,d));
       const ul=el("ul"); ids.forEach(id=>{ const q=byId[id]; if(!q) return; const li=el("li"); const a=el("a",null,q.short); a.href="#p-"+id; li.append(a, el("span",null,gs(q.price))); ul.append(li); }); c.append(ul);
@@ -1820,7 +1828,7 @@ function viewHome(app){
     s.append(g); app.append(s); }
 
   /* 4. más vendidos: foto grande + productos + línea de avance */
-  app.append(lpSlider("Nuestra mascarilla",BEST,vivos(["mask"]),"4 mascarillas por caja"));
+  app.append(lpSlider("Nuestra mascarilla",BEST,vivos(["mask"]),"1 kit = 4 mascarillas"));
 
   /* 5. marquee */
   const mq=el("div","bigmq"); const tr=el("div","tr");
@@ -1834,7 +1842,7 @@ function viewHome(app){
   app.append((NEW.length?lpSlider("Más para tu rutina",NEW,vivos(["mask"]),""):""));
 
   /* 8. banner 2 */
-  app.append(heroBanner("banner2","Para vos y para compartir","Llevá 2 o 3 cajas y pagás menos por cada una.","COMPRAR AHORA","p-"+vivos(["mask"])[0],vivos(["mask"])));
+  app.append(heroBanner("banner2","Para vos y para compartir","Llevá 2 o 3 kits y pagás menos por cada uno.","COMPRAR AHORA","p-"+vivos(["mask"])[0],vivos(["mask"])));
 
   /* opiniones reales (si hay cargadas) */
   { const o=opinSec(); if(o) app.append(o); }
@@ -1846,7 +1854,7 @@ function viewHome(app){
   const pk=el("section","sec gut"); pk.id="packs"; const pkin=el("div","packsec gut");
   pkin.append(secHead("Cuantas más llevás, más ahorrás"));
   const hp=el("div","howpk");
-  [["1", "1 caja · Gs. 139.000", "4 mascarillas de 40 g."], ["2", "2 cajas · Gs. 199.000", "Ahorrás Gs. 79.000. Cada caja te sale Gs. 99.500."], ["3", "3 cajas · Gs. 249.000 + regalo", "Ahorrás Gs. 168.000. Cada caja te sale Gs. 83.000. Y llevás un cepillo de masaje facial de regalo."]].forEach(([n,t,s])=>{const d=el("div");d.append(el("span","n",n),el("span","t",t),el("p",null,s));hp.append(d);});
+  [["1", "1 kit · Gs. 139.000", "4 mascarillas de 40 g."], ["2", "2 kits · Gs. 199.000", "8 mascarillas. Ahorrás Gs. 79.000. Cada kit te sale Gs. 99.500."], ["3", "3 kits · Gs. 249.000 + regalo", "12 mascarillas. Ahorrás Gs. 168.000. Cada kit te sale Gs. 83.000. Y llevás un cepillo de masaje facial de regalo."]].forEach(([n,t,s])=>{const d=el("div");d.append(el("span","n",n),el("span","t",t),el("p",null,s));hp.append(d);});
   pkin.append(hp); pk.append(pkin); app.append(pk);
 
   const rs=el("section","sec gut"); rs.id="rutinas"; if(P.length<2) rs.style.display="none"; rs.append(secHead("Cómo se usa"), el("p","rsub big","Todos los días o día de por medio."));
@@ -1894,6 +1902,11 @@ const FAQG=[["¿Puedo pagar al recibir?", "Sí. Elegís pago contra entrega y pa
 function ilImg(id,k,alt){ const d=el("div","ilimg"); const im=el("img"); im.src=id+"-"+k+".jpg"; im.alt=alt; im.loading="lazy"; im.onerror=()=>d.remove(); d.append(im); return d; }
 function ilSec(app,kick,title,lead){ const s=el("section","ilsec gut"); const i=el("div","in"); if(kick) i.append(el("p","kicker",kick)); if(title) i.append(el("h2",null,title)); if(lead) i.append(el("p","lead2",lead)); s.append(i); app.append(s); return i; }
 const MASKS={"mask": {"src": "mask-0", "x": 228, "y": 88, "w": 548, "h": 809, "m": "iVBORw0KGgoAAAANSUhEUgAAAiQAAAMpAQAAAAAcYRW3AAABkUlEQVR42u3drVLDQBQG0LubzNRUIHH0MXDtYyH7aHmUOCwyovQigMEgYDYlKT3XZnKy++2NyW/ERarLzxqnH+9UYjO1HrhEjcfm4Y9R49Cs3Ecp52blta+1fUFq1L5dKdFtn2Zg6t0cTVZnadW6W9FY5kAOKxoL5fsa9AvlSvuFQqFQKBQKhUKhUCgUCoVCoVAoFAqFQqFQKBQKhUKhUCgUCoXSqoxyoVAoFAqFQqFQKBQKhUKhUCgUCoVCoVAolA/lRS4UCoVCoVAoFAqFQqFQKBQKhUKhUCjhrxUUCoVCoVAoFAqFQqFQKBQKhUKhUCgUCoVCoVAoFMrSyiQXCoVCoVAoFArl5pSTXCi/UM5yWb2ScrmgUuRCoVAoFAqFQqFQFlSqKwRWWroUyh8qu383o1EulAWUXi6UuOV7n84ACoVCoVAoFAqFQqFQKBQKhUKhUCgUCoVCoVAoFAqFEr4VEdf4zOw8700MJWZ4+b/UODYjGREPmZmZpyliu88c9/k1yc0Q0b1vz+fMzGOsvt4AjRhCIBx72t8AAAAASUVORK5CYII="}, "cepillo": {"src": "cepillo-0", "x": 113, "y": 185, "w": 421, "h": 274, "m": "iVBORw0KGgoAAAANSUhEUgAAAaUAAAESAQAAAAB1ZvfOAAAFFElEQVR42t1bPZbbNhD+MGK87Mxyq5gvJ3DpKkbukAPkJDFvkCPENwkLv5eUuYG5W6Wk81JoFYlIIYkk/jGjt/S+oNqF9GEG33wzAChQIdIMAEORDyP9ygCAmniony/gIxjttbm2PuxKsHPxLDy1YOf3qwHGUls2CarQ1rfWf0OZLYfv0MwCXa+cQfoi2t8bu+1LPPQFoQo8fOX1FLioXAdDLnrWd770fBa9jipgPu/ir8ZvY87DYEp5LlKJmlWXcfDOhNqQGftdcKz79LxilUIlbcWKUldYMJITcwZ/GxntPonSEZSjmJ096d9iZdNWFWWyJOcEALwxsTYm5vVTdLw6ET4TRdkCpjg1CQFTJiPDdFBKpNH4W6g2gaqjbJgEyqKDcmtZ8EMqUoZbSykaSbe1EVSTRDVhd6P7hHM7VUFb36WrV4TDHzPLRlh6n3KrTR8UrM6gPmZLWVqJqkxPAPBUB2ypnK0g81lfKfRnlV2xuwDqPkuHDqDaLKoNoHQW1QSYM1nUQj0VE7/mixgiCUSpyqOUj7ovUGLnodoClPZQugDVer6aAtSXxkFlSo1TcIiTnV6YqhKUclF1URHoHFTDOTLNqLbo25pfo1ZjEyPIyzwUI8hLhvE8dNhQZd92tEE8xokhjcUl4khjFgfxpKFFHLYWqi1ENRZKF6JqixVTiLqIgzhBniNEPE4sUVSlKLVG1cXUdzdrvrxq6BWqZYqD62GzQmkmVrGkcRUHsaRhcciYXCViY6XAissDWxvdjKpFbHCWIX1zxWZWKeKJ9zIbksiQ72E9R80wUKfqYkuJOKTnlPstbKgrqmLLV+4hT/L6gmrYQpR72D4/82guKM2Wr2KK91x9+R5eNK820OEVRc+cW7PoiSt5oLthXvWGHDZMiAaIL/lW5GFzw7w0v9LLbCluegFPtcRWBZAkvSS2CCARHyQikNjpteGqB6ADSZISxE4vqYcaJFiHAOJvotCCSn7r85JZYquGYqcX8KWhzM9NMSnybT3VQh2qrdRbSTNFVDiEtipJtLarAOioxnY1qhGhWhFKC0BaGQHqYSeoAFDUC2xJs1LCxn5DHY4i1CBC9RLUUyeJ1x+gQeAgdrh/y0X9AHVXj0yQIVT/iqI8HbmQCSBMXNQRIP76tQcIksVSsO99aCW2BoDA3nD0gALeDIK9KJjaMOdc3rODDAKO7CCDwBXHXlRtxjNKUOnl9bB7waeA7VDDBdWLbA0v9inW10BpEdKwWi9Sb7thlK+KGrlFVMC8Fj2D/Ro6HETxGkXM43+aX1tGWYtQvSjKg+j5fMt+Ps+fV3VTvPoXW3uPIg/3G656dZKNB9Waruxq8bUdviHggWJPq8K2Dr+f+6df4uvNh8RFav928THy+oB13fh9CEWxjWP0JYkYyqxD8VjKxsEaoit7LWJKk7UPo9yZ7HwUpa/kAsBJF+zM/S335y7LRuDFksc+sJ/3jyGhJSu9foVu3j7mdg5GRw5PSN1/D6+262+E2PgziHp07LoVIFx5VrKaAoqasqKbAl7Hipyyk9LZb/SJIyhi74lM+ZcuZlvHcGZZ7W/v7sFi4a/4jrpZc0iW0x+RNXb0sjV53v6wEg+tmdsX3LofPZklV4XdKqK0wp+y538roncpvTsHk4X+Y0rv9q2ek6uyqeRVo3GxdU7gHOqwUEBLOfknd+Dq5sJDSxDGkhNK7wQ+/3BkN9NM8zCHLOrk+qOMKTjxvb768x+kfaEkSee6QgAAAABJRU5ErkJggg=="}};
+const UNITS={"mask": {"s": "kit", "p": "kits", "per": 4, "it": "mascarillas"}};
+function unw(id,pl){ const u=UNITS[id]||{s:"unidad",p:"unidades"}; return pl?u.p:u.s; }
+function un(id,n,cap){ const w=unw(id,n!==1); return n+" "+(cap?w.charAt(0).toUpperCase()+w.slice(1):w); }
+function unq(id,n){ const u=UNITS[id]; return u&&u.per?(u.per*n)+" "+u.it:""; }
+function unde(id){ const u=UNITS[id]; return u&&u.de?" "+u.de:""; }
 const PKNAME={"mask": "Mascarilla de biocolágeno"};
 const PACKS={has:k=>!!MASKS[k]};
 const _cut={}, _pack={};
@@ -1926,10 +1939,10 @@ function packImage(k,n){ const key=k+n; if(_pack[key]) return _pack[key];
     if(gift){ const gh=ghr*s, gw=gwr*s, gx=x0+tw*s-gw/2; place(gi,gx,base+22,gh);
       x.font="600 22px Inter, system-ui, sans-serif"; const t="Regalo", tw2=x.measureText(t).width, px=gx-48, py=base+22-gh-62;
       x.fillStyle="#4E1624"; x.beginPath(); x.roundRect?x.roundRect(px,py,tw2+36,46,23):x.rect(px,py,tw2+36,46); x.fill(); x.fillStyle="#fff"; x.fillText(t,px+18,py+12); }
-    const G=giftOf(k,n), pc=n>1?offPct(byId[k]||{price:1,id:k},n):0; const T={1:[PKNAME[k],"1 unidad · Envío gratis, pagás al recibir"],2:["2 unidades"+(G?" + regalo":""),pc+"% de descuento"+(G?" · "+G.t+" de regalo":"")],3:["3 unidades"+(G?" + regalo":""),pc+"% de descuento"+(G?" · "+G.t+" de regalo":"")]}[n];
+    const G=giftOf(k,n), pc=n>1?offPct(byId[k]||{price:1,id:k},n):0; const T={1:[PKNAME[k],un(k,1)+(unq(k,1)?" = "+unq(k,1):"")+" · Envío gratis, pagás al recibir"],2:[un(k,2)+(unq(k,2)?" · "+unq(k,2):"")+(G?" + regalo":""),pc+"% de descuento"+(G?" · "+G.t+" de regalo":"")],3:[un(k,3)+(unq(k,3)?" · "+unq(k,3):"")+(G?" + regalo":""),pc+"% de descuento"+(G?" · "+G.t+" de regalo":"")]}[n];
     x.fillStyle="#B8675E"; x.font="600 19px Inter, system-ui, sans-serif"; x.fillText("VENISSE",70,66);
-    x.fillStyle="#4E1624"; x.font="600 42px Inter, system-ui, sans-serif"; x.fillText(T[0],70,846);
-    x.fillStyle="#704E4A"; x.font="400 26px Inter, system-ui, sans-serif"; x.fillText(T[1],70,906);
+    x.fillStyle="#4E1624"; x.font="600 42px Inter, system-ui, sans-serif"; x.fillText(T[0],70,846); { const q=unq(k,n); if(q){ x.font="600 32px Inter, system-ui, sans-serif"; const w=x.measureText(q).width; x.fillStyle="#4E1624"; x.beginPath(); x.roundRect?x.roundRect(930-w-48,44,w+48,62,31):x.rect(930-w-48,44,w+48,62); x.fill(); x.fillStyle="#fff"; x.fillText(q,930-w-24,59); } }
+    x.fillStyle="#704E4A"; x.font="400 30px Inter, system-ui, sans-serif"; x.fillText(T[1],70,904);
     return await new Promise(res=>c.toBlob(b=>res(URL.createObjectURL(b)),"image/jpeg",0.9));
   })(); }
 function packSrc(im,k,n,fallback){ if(fallback) im.src=fallback; packImage(k,n).then(u=>{ im.src=u; }).catch(()=>{}); }
@@ -1943,19 +1956,19 @@ function packThumb(p,n,cls){
 function packDetail(p,n){
   const d=el("div","bdet"); d.append(packThumb(p,n,"bdimg"));
   const tx=el("div","bdtx"); const nm=p.short||p.name;
-  const G=giftOf(p.id,n), pc=n>1?offPct(p,n):0; const titles={1:"Tu pedido: 1 unidad",2:"Tu oferta: 2 unidades"+(G?" + regalo":"")+" con "+pc+"% de descuento",3:"Tu oferta: 3 unidades"+(G?" + regalo":"")+" con "+pc+"% de descuento"};
+  const G=giftOf(p.id,n), pc=n>1?offPct(p,n):0; const titles={1:"Tu pedido: "+un(p.id,1),2:"Tu oferta: "+un(p.id,2)+(G?" + regalo":"")+" con "+pc+"% de descuento",3:"Tu oferta: "+un(p.id,3)+(G?" + regalo":"")+" con "+pc+"% de descuento"};
   tx.append(el("b",null,titles[n]));
-  const ul=el("ul"); ul.append(el("li",null,n+" × "+nm));
+  const ul=el("ul"); ul.append(el("li",null,UNITS[p.id]?un(p.id,n)+" de "+nm.charAt(0).toLowerCase()+nm.slice(1):n+" × "+nm)); if(unq(p.id,n)) ul.append(el("li",null,(n===1?"Trae ":"Cada "+unw(p.id)+" trae "+UNITS[p.id].per+": en total ")+unq(p.id,n)+unde(p.id)));
   if(G) ul.append(el("li",null,"+ "+G.t+" de regalo"));
   ul.append(el("li",null,"Envío gratis y pagás al recibir"));
   tx.append(ul);
   const tot=packPrice(p,n), base=p.price*n;
-  const pr=el("p","bdpr"); if(n>1) pr.append(el("s",null,gs(base))); pr.append(el("b",null,gs(tot))); if(n>1&&base>tot) pr.append(el("span",null,"Ahorrás "+gs(base-tot))); tx.append(pr);
+  const pr=el("p","bdpr"); pr.append(el("b",null,gs(tot))); if(n>1&&base>tot) pr.append(el("span",null,"Ahorrás "+gs(base-tot))); tx.append(pr);
   d.append(tx); return d;
 }
 /* Bloques de confianza: título, hook, subtítulo, texto y recién después la imagen real del producto.
    Las imágenes son {id}-s{n}.jpg; si el bloque es video, {id}-s{n}.mp4 con su portada {id}-s{n}p.jpg. */
-const STORY={"mask": [{"k": "Desde el primer uso", "h": "Piel más lisa, firme y con más luz", "p": "Al retirarla, la piel se ve más hidratada y las líneas de expresión se notan menos. En los videos de arriba, ellas te muestran cómo la usan. Cada piel es distinta.", "a": "Una mujer sonríe con la caja de Venisse en la mano", "f": "mask-s7"}, {"k": "La mascarilla", "h": "Una lámina húmeda que se adapta a tu rostro", "p": "Se pone sobre la piel limpia y se acomoda con las manos. Tiene aberturas para los ojos, la nariz y la boca.", "a": "Una mujer se acomoda la mascarilla sobre el rostro frente al espejo", "f": "mask-s1"}, {"k": "Qué trae la caja", "h": "4 mascarillas, cada una en su sobre", "p": "Cada mascarilla pesa 40 g y viene cerrada. Abrís una por vez, cuando la vas a usar.", "a": "La caja de Venisse junto a cuatro sobres y una mascarilla desplegada", "f": "mask-s2"}, {"k": "Cómo se usa", "h": "Cuatro pasos, sin apuro", "p": "Limpiá y secá tu rostro. Aplicá la mascarilla. Dejá actuar de 1 a 2 horas. Retirá y masajeá.", "a": "Tu ritual, paso a paso: limpiá y secá tu rostro, aplicá la mascarilla, dejá actuar 1 a 2 horas, retirá y masajeá", "f": "mask-s4"}, {"k": "La textura", "h": "Se vuelve transparente mientras actúa", "p": "Al principio es blanca. Con el paso de los minutos se va volviendo transparente: es la señal de que ya la podés retirar.", "a": "La mascarilla sobre una piedra rosada, junto a la caja de Venisse", "f": "mask-s3"}, {"k": "Para compartir", "h": "Llevá 2 o 3 cajas y pagás menos por cada una", "p": "Con 3 cajas tenés 12 mascarillas: para vos, o para compartir con tu mamá, tu hermana o una amiga. Y tu pedido lleva de regalo un cepillo de masaje facial.", "a": "Tres cajas de Venisse sobre una base rosada", "f": "mask-s6"}, {"k": "Envío y pago", "h": "Envío gratis y pagás al recibir", "p": "Te llega a tu casa en todo Paraguay. No pagás nada por adelantado.", "a": "Envío gratis a todo Paraguay. Pagás al recibir", "f": "mask-s9"}]};
+const STORY={"mask": [{"k": "Desde el primer uso", "h": "Piel más lisa, firme y con más luz", "p": "Al retirarla, la piel se ve más hidratada y las líneas de expresión se notan menos. En los videos de arriba, ellas te muestran cómo la usan. Cada piel es distinta.", "a": "Una mujer sonríe con la caja de Venisse en la mano", "f": "mask-s7"}, {"k": "La mascarilla", "h": "Una lámina húmeda que se adapta a tu rostro", "p": "Se pone sobre la piel limpia y se acomoda con las manos. Tiene aberturas para los ojos, la nariz y la boca.", "a": "Una mujer se acomoda la mascarilla sobre el rostro frente al espejo", "f": "mask-s1"}, {"k": "Qué trae cada kit", "h": "1 kit = 4 mascarillas, cada una en su sobre", "p": "Cada mascarilla pesa 40 g y viene cerrada. Abrís una por vez, cuando la vas a usar.", "a": "La caja de Venisse junto a cuatro sobres y una mascarilla desplegada", "f": "mask-s2"}, {"k": "Cómo se usa", "h": "Cuatro pasos, sin apuro", "p": "Limpiá y secá tu rostro. Aplicá la mascarilla. Dejá actuar de 1 a 2 horas. Retirá y masajeá.", "a": "Tu ritual, paso a paso: limpiá y secá tu rostro, aplicá la mascarilla, dejá actuar 1 a 2 horas, retirá y masajeá", "f": "mask-s4"}, {"k": "La textura", "h": "Se vuelve transparente mientras actúa", "p": "Al principio es blanca. Con el paso de los minutos se va volviendo transparente: es la señal de que ya la podés retirar.", "a": "La mascarilla sobre una piedra rosada, junto a la caja de Venisse", "f": "mask-s3"}, {"k": "Para compartir", "h": "Llevá 2 o 3 kits y pagás menos por cada uno", "p": "Con 3 kits tenés 12 mascarillas: para vos, o para compartir con tu mamá, tu hermana o una amiga. Y tu pedido lleva de regalo un cepillo de masaje facial.", "a": "Tres cajas de Venisse sobre una base rosada", "f": "mask-s6"}, {"k": "Envío y pago", "h": "Envío gratis y pagás al recibir", "p": "Te llega a tu casa en todo Paraguay. No pagás nada por adelantado.", "a": "Envío gratis a todo Paraguay. Pagás al recibir", "f": "mask-s9"}]};
 function storyBlocks(app,p){ const L=STORY[p.id]; if(!L) return;
   L.forEach((b,n)=>{ const i=ilSec(app,b.k,b.h,null); i.closest("section").classList.add("story");
     if(b.s) i.append(el("p","stsub",b.s)); i.append(el("p","stp",b.p));
@@ -1992,11 +2005,11 @@ function viewProduct(app,id){
   if(p.tones){ inf.append(el("span","lbl","Tono")); const t=el("div","tones"); p.tones.forEach((tn,i)=>{const b=el("button",null,tn);b.type="button";b.setAttribute("aria-pressed",String(sel.tone===i));b.addEventListener("click",()=>{sel.tone=i;rerenderKeep();});t.append(b);}); inf.append(t); }
   const bx=el("div","bundle"); bx.append(el("div","bhead","Comprá más y ahorrá"));
   const bo=el("div","bopts"); bo.setAttribute("role","radiogroup"); bo.setAttribute("aria-label","Cantidad");
-  [[1,"1 Unidad"],[2,"2 Unidades"],[3,"3 Unidades"]].forEach(([n,t])=>{
+  [1,2,3].forEach(n=>{ const t=un(p.id,n,true);
     const b=el("button","bopt"); b.type="button"; b.setAttribute("role","radio"); b.setAttribute("aria-checked",String(sel.n===n));
-    if(n===2) b.append(el("span","bbadge","Recomendado")); if(n===3) b.append(el("span","bbadge b3","Mejor precio por unidad"));
+    if(n===2) b.append(el("span","bbadge","Recomendado")); if(n===3) b.append(el("span","bbadge b3","Mejor precio por "+unw(p.id)));
     b.append(el("span","bdot"), packThumb(p,n,"bth"));
-    const m=el("span","bmid"); m.append(el("b",null,t)); if(n>1){ m.append(el("span","bpill","Solo "+gs(Math.round(packPrice(p,n)/n))+" / u.")); m.append(el("span","bsave","Ahorrás "+gs(p.price*n-packPrice(p,n)))); }
+    const m=el("span","bmid"); m.append(el("b",null,t)); if(unq(p.id,n)) m.append(el("span","bqty",unq(p.id,n)+unde(p.id))); if(n>1){ m.append(el("span","bpill","Solo "+gs(Math.round(packPrice(p,n)/n))+" / "+(UNITS[p.id]?unw(p.id):"u."))); m.append(el("span","bsave","Ahorrás "+gs(p.price*n-packPrice(p,n)))); }
     { const G=giftOf(p.id,n); if(G) m.append(el("span","bgift","+ "+G.t+" de regalo")); }
     if(n===2&&p.id==="beevenom") m.append(el("span","bshare","Una para vos y otra para compartir"));
     b.append(m);
@@ -2028,9 +2041,9 @@ function viewProduct(app,id){
     const b=el("button","ilbuy"); b.type="button"; b.append(el("b",null,"QUIERO PROBARLO"), el("span",null,"Envío gratis · Pagás al recibir")); b.addEventListener("click",()=>buyNow(p.id,sel.n,tone())); i.append(b); }
   if(BA[p.id]&&BA[p.id].length){ const i=ilSec(app,"Resultados reales","Antes y después de nuestras clientas","Deslizá la línea para comparar. Fotos compartidas por clientas con su permiso. Los resultados varían según cada piel y la constancia de uso."); BA[p.id].forEach(o=>i.append(baSlider(o))); }
   { const i=ilSec(app,"Qué recibís","Elegí tu opción y sabé exactamente qué llega",null); const c=el("div","ilcards");
-    [1,2,3].forEach(n=>{ const d=el("div"); let t=n===1?"1 unidad":n+" unidades"; let g="";
+    [1,2,3].forEach(n=>{ const d=el("div"); let t=un(p.id,n)+(unq(p.id,n)?" ("+unq(p.id,n)+")":""); let g="";
       { const G=giftOf(p.id,n); if(G) g="+ "+G.t+" de regalo"; }
-      d.append(el("b",null,t+" · "+p.short+" — "+gs(packPrice(p,n))), el("p",null,(n===1?"Precio por 1 unidad.":offPct(p,n)+"% menos sobre el total de "+n+" unidades.")+(g?" "+g+".":"")+" Envío estándar gratis.")); c.append(d); });
+      d.append(el("b",null,t+" · "+p.short+" — "+gs(packPrice(p,n))), el("p",null,(n===1?"Precio por "+un(p.id,1)+".":offPct(p,n)+"% menos sobre el total de "+un(p.id,n)+".")+(g?" "+g+".":"")+" Envío estándar gratis.")); c.append(d); });
     i.append(c); }
   if(p.steps){ const i=ilSec(app,"Cómo usarlo","Paso a paso para aprovecharlo mejor",null); const g2=el("div","ilsteps"); p.steps.forEach(([t,d],k)=>{const c=el("div"); const x=el("div"); x.append(el("b",null,t), el("p",null,d)); c.append(el("span","n",String(k+1)), x); g2.append(c);}); i.append(g2); }
   if(p.ing){ const i=ilSec(app,"La fórmula","Qué tiene y para qué sirve cada ingrediente",null); const c=el("div","ilcards two"); p.ing.forEach(([k,d])=>{const x=el("div"); x.append(el("b",null,k), el("p",null,d)); c.append(x);}); i.append(c); }
@@ -2044,10 +2057,10 @@ function viewProduct(app,id){
     const wb=el("div","wabox"); wb.hidden=true; wb.append(el("b",null,"¿Te quedó alguna duda?"), el("p",null,"Si ya leíste todo y todavía tenés una pregunta sobre "+(p.short||p.name)+", escribinos. Respondemos en días hábiles."));
     const a=el("a","wa"); a.innerHTML=WAICO; a.append(document.createTextNode("Consultar por WhatsApp")); a.dataset.wa="Hola, estoy viendo "+p.name+" en la página de Venisse y tengo una consulta antes de hacer mi pedido: "; wb.append(a); i.append(wb); }
   { const i=howBuy(app,"Envío y pago","Recibí tu "+(p.short||p.name)+" en casa y pagá al recibir");
-    const b=el("button","ilbuy"); b.type="button"; b.append(el("b",null,"PEDIR AHORA"), el("span",null,gs(packPrice(p,sel.n))+" · "+(sel.n===1?"1 unidad":sel.n+" unidades"))); b.addEventListener("click",()=>buyNow(p.id,sel.n,tone())); i.append(b); }
+    const b=el("button","ilbuy"); b.type="button"; b.append(el("b",null,"PEDIR AHORA"), el("span",null,gs(packPrice(p,sel.n))+" · "+un(p.id,sel.n)+(unq(p.id,sel.n)?" · "+unq(p.id,sel.n):""))); b.addEventListener("click",()=>buyNow(p.id,sel.n,tone())); i.append(b); }
 
   if(TDS.ready){ ensureTiers(p.id).then(ch=>{ if(ch&&location.hash==="#p-"+p.id) rerender(); }); }
-  const mb=$("mbar"); mb.hidden=false; mb.textContent=""; const mbb=el("button","ilsticky"); mbb.append(el("b",null,"Pedir ahora · "+gs(packPrice(p,sel.n))), el("span",null,(sel.n===1?"1 unidad":sel.n+" unidades")+" · Envío gratis · Pagás al recibir")); mbb.type="button"; mbb.addEventListener("click",()=>buyNow(p.id,sel.n,tone())); mb.append(mbb);
+  const mb=$("mbar"); mb.hidden=false; mb.textContent=""; const mbb=el("button","ilsticky"); mbb.append(el("b",null,"Pedir ahora · "+gs(packPrice(p,sel.n))), el("span",null,un(p.id,sel.n)+(unq(p.id,sel.n)?" ("+unq(p.id,sel.n)+")":"")+" · Envío gratis · Pagás al recibir")); mbb.type="button"; mbb.addEventListener("click",()=>buyNow(p.id,sel.n,tone())); mb.append(mbb);
 }
 /* Videos propios de cada producto. Se muestran solos cuando existen los archivos
    {id}-v1.mp4, {id}-v2.mp4 … (hasta 6) en la misma carpeta que las fotos. Sin archivos, la sección no aparece. */
@@ -2247,8 +2260,8 @@ function drawCart(){
   const h=el("div","dh"); const t=el("h2",null,"Tu carrito"); t.id="dT"; const x=el("button","x","✕"); x.type="button"; x.setAttribute("aria-label","Cerrar carrito"); x.addEventListener("click",closeCart); h.append(t,x); d.append(h);
   const body=el("div","db"); d.append(body);
   if(TDS.ready){ const need=cart.filter(l=>!TDS.qp[l.id]).map(l=>l.id); if(need.length) Promise.all(need.map(ensureTiers)).then(r=>{ if(r.some(Boolean)&&!$("drawer").hidden) drawCart(); }); }
-  if(downsell && !cart.some(l=>l.id===downsell.id)){ const p=byId[downsell.id]; const box=el("div","dsell"); box.append(el("b",null,"¿Preferís probar primero con 1 unidad?"), el("span",null,p.short+" a "+gs(p.price)+". Si te gusta, después volvés por más."));
-    const bb=el("button","addbtn","Sí, llevar 1 unidad"); bb.type="button"; bb.addEventListener("click",()=>{cart.push({id:p.id,n:1,tone:downsell.tone}); downsell=null; saveCart(); drawCart();}); box.append(bb); body.append(box); }
+  if(downsell && !cart.some(l=>l.id===downsell.id)){ const p=byId[downsell.id]; const box=el("div","dsell"); box.append(el("b",null,"¿Preferís probar primero con "+un(p.id,1)+"?"), el("span",null,p.short+" a "+gs(p.price)+". Si te gusta, después volvés por más."));
+    const bb=el("button","addbtn","Sí, llevar "+un(p.id,1)); bb.type="button"; bb.addEventListener("click",()=>{cart.push({id:p.id,n:1,tone:downsell.tone}); downsell=null; saveCart(); drawCart();}); box.append(bb); body.append(box); }
   if(undoBuf){ const u=el("div","undo"); u.setAttribute("role","status"); u.append(el("span",null,undoBuf.msg)); const ub=el("button",null,"Deshacer"); ub.type="button";
     ub.addEventListener("click",()=>{ undoBuf.items.slice().sort((a,b)=>a.ix-b.ix).forEach(({l,ix})=>cart.splice(Math.min(ix,cart.length),0,l)); if(downsell&&cart.some(x=>x.id===downsell.id)) downsell=null; undoBuf=null; saveCart(); drawCart(); });
     u.append(ub); body.append(u); }
@@ -2257,16 +2270,16 @@ function drawCart(){
   // upsell: subir de pack
   const ul=cart.find(l=>l.special==null&&l.n<3);
   if(ul){ const p=byId[ul.id]; const nn=ul.n+1; const diff=packPrice(p,nn)-packPrice(p,ul.n);
-    const box=el("div","upsell"); box.append(el("span","k","MEJOR PRECIO POR UNIDAD"));
-    box.append(el("b",null, nn===2?"Llevá 2 unidades y ahorrá "+offPct(p,2)+"%":(giftOf(p.id,3)?"Pasá a 3 y llevate "+giftOf(p.id,3).t+" de regalo":"Pasá a 3 y ahorrá "+offPct(p,3)+"%")));
+    const box=el("div","upsell"); box.append(el("span","k","MEJOR PRECIO POR "+unw(p.id).toUpperCase()));
+    box.append(el("b",null, nn===2?"Llevá "+un(p.id,2)+" y ahorrá "+offPct(p,2)+"%":(giftOf(p.id,3)?"Pasá a 3 y llevate "+giftOf(p.id,3).t+" de regalo":"Pasá a 3 y ahorrá "+offPct(p,3)+"%")));
     box.append(el("span",null,(nn===2?"Las 2 por ":"Las 3 por ")+gs(packPrice(p,nn))+": solo "+gs(diff)+" más."+(giftOf(p.id,nn)?" Y sumás "+giftOf(p.id,nn).t+" de regalo.":"")));
-    const bb=el("button","addbtn light",nn===2?"Cambiar a 2 unidades":"Cambiar a 3 unidades"); bb.type="button"; bb.addEventListener("click",()=>{ul.n=nn; saveCart(); drawCart();}); box.append(bb); body.append(box); }
+    const bb=el("button","addbtn light","Cambiar a "+un(p.id,nn)); bb.type="button"; bb.addEventListener("click",()=>{ul.n=nn; saveCart(); drawCart();}); box.append(bb); body.append(box); }
   const gift=el("div","gift");
   const has3=cart.some(l=>l.n===3);
-  { const gl=cart.map(l=>giftOf(l.id,l.n)).filter(Boolean); gift.append(document.createTextNode(gl.length?"🎁 ¡Listo! Tu pedido incluye de regalo: "+gl.map(g=>g.t).join(" y ")+".":"🎁 Llevando 3 cajas, tu pedido lleva un cepillo de masaje facial de regalo.")); }
+  { const gl=cart.map(l=>giftOf(l.id,l.n)).filter(Boolean); gift.append(document.createTextNode(gl.length?"🎁 ¡Listo! Tu pedido incluye de regalo: "+gl.map(g=>g.t).join(" y ")+".":"🎁 Llevando 3 kits, tu pedido lleva un cepillo de masaje facial de regalo.")); }
   const bar=el("div","bar"); const i=el("i"); i.style.width=(has3?100:Math.min(100,Math.max(...cart.map(l=>l.n))/3*100))+"%"; bar.append(i); gift.append(bar); body.append(gift);
   cart.forEach((l,ix)=>{ const p=byId[l.id]; const r=el("div","li"); const th=el("div","th"); photo(th,"p-"+p.id,"Foto",{noup:true});
-    const m=el("div"); m.append(el("b",null,p.short)); m.append(el("span","sb",(l.tone?l.tone+" · ":"")+(l.special!=null?"Precio especial del carrito":(l.n===1?"1 unidad":l.n+" unidades · "+offPct(p,l.n)+"% menos"+(giftOf(l.id,l.n)?" + "+giftOf(l.id,l.n).t+" de regalo":"")))));
+    const m=el("div"); m.append(el("b",null,p.short)); m.append(el("span","sb",(l.tone?l.tone+" · ":"")+(l.special!=null?"Precio especial del carrito":(l.n===1?un(p.id,1)+(unq(p.id,1)?" · "+unq(p.id,1):""):un(p.id,l.n)+(unq(p.id,l.n)?" ("+unq(p.id,l.n)+")":"")+" · "+offPct(p,l.n)+"% menos"+(giftOf(l.id,l.n)?" + "+giftOf(l.id,l.n).t+" de regalo":"")))));
     const ctl=el("div","ctl");
     if(l.special==null){ const q=el("div","qty"); q.setAttribute("role","group"); q.setAttribute("aria-label","Cantidad de "+p.short);
       const mi=el("button",null,"−"); mi.type="button"; mi.setAttribute("aria-label","Restar una unidad"); mi.disabled=l.n<=1; mi.addEventListener("click",()=>{ l.n--; undoBuf=null; saveCart(); drawCart(); });
@@ -2283,7 +2296,7 @@ function drawCart(){
       const a=el("button","add","Sumar"); a.type="button"; a.addEventListener("click",()=>{cart.push({id:u.id,n:1,tone:u.tones?u.tones[0]:null});saveCart();drawCart();});
       box.append(th,m,a); wrap.append(box); });
     body.append(wrap); }
-  const f=el("div","df"); const sb=el("div","row"); sb.append(el("span",null,"Subtotal ("+units+(units===1?" unidad)":" unidades)")),el("span",null,gs(cart.reduce((a,l)=>a+lineTotal(l),0))));
+  const f=el("div","df"); const sb=el("div","row"); sb.append(el("span",null,"Subtotal ("+units+" "+(()=>{ const w=[...new Set(cart.map(l=>unw(l.id,units!==1)))]; return w.length===1?w[0]:(units===1?"unidad":"unidades"); })()+")"),el("span",null,gs(cart.reduce((a,l)=>a+lineTotal(l),0))));
   const en=el("div","row"); en.append(el("span",null,"Envío"),el("span",null,"Gratis"));
   const go2=el("button","addbtn","Finalizar pedido · Pagás al recibir"); go2.type="button"; go2.addEventListener("click",()=>{closeCart();go("checkout");});
   const clr=el("button","clr","Vaciar carrito"); clr.type="button"; let sure=false;
