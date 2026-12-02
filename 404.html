@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Venisse</title>
+<script>
+/* Enlaces viejos de la tienda anterior (anuncios, mensajes, Google): llevan al producto equivalente de la página nueva.
+   Se conservan los datos del anuncio (?utm..., fbclid) para que la medición siga funcionando. */
+(function(){
+  var M={
+      "mascarilla-de-colageno-venisse": "mask"
+  };
+  var p=location.pathname, m=/\/products\/([^\/?#]+)/.exec(p), h="#inicio";
+  if(m){ var k=decodeURIComponent(m[1]).toLowerCase().replace(/\.html$/,""); h=M[k]?"#p-"+M[k]:"#productos"; }
+  else if(/\/(collections|cart|checkout|search)(\/|$)/.test(p)) h="#productos";
+  location.replace((/github\.io$/.test(location.hostname)?"/venisse-landing/":"/")+location.search+h);
+})();
+</script>
+</head>
+<body style="font-family:system-ui,Arial,sans-serif;padding:32px;color:#4E1624">
+<p>Te estamos llevando a la página de Venisse…</p>
+<p><a href="/" style="color:#4E1624">Entrar a Venisse</a></p>
+</body>
+</html>
