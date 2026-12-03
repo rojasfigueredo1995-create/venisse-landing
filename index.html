@@ -2447,5 +2447,29 @@ form .ienv{margin-top:4px}
   if(document.body) arrancar(); else document.addEventListener("DOMContentLoaded",arrancar);
 }catch(e){} })();
 </script>
+<script>
+/* medidor: hasta dónde bajan y en qué paso del pedido se quedan */
+(function(){try{
+var w=window,d=document,S={},tm=[];
+function ev(n,p){try{var k=n+"|"+((p&&(p.producto||p.campo||p.texto))||"");if(S[k])return;S[k]=1;if(w.fbq)w.fbq("trackCustom",n,p||{});}catch(e){}}
+function cur(){var h=location.hash||"",m=h.match(/^#p-([a-z0-9]+)/);if(m)return["p",m[1]];if(/^#checkout/.test(h))return["c",""];if(h===""||h==="#"||/^#(inicio|productos)/.test(h))return["p","inicio"];return["o",""];}
+function enter(){try{tm.forEach(clearTimeout);tm=[];var c=cur();if(c[0]!=="p")return;var id=c[1];
+ tm.push(setTimeout(function(){if(!d.hidden&&cur()[1]===id)ev("Mira10s",{producto:id});},10000));
+ tm.push(setTimeout(function(){if(!d.hidden&&cur()[1]===id)ev("Mira30s",{producto:id});},30000));}catch(e){}}
+var tick=0;
+function onScroll(){if(tick)return;tick=setTimeout(function(){tick=0;try{var c=cur();if(c[0]!=="p")return;var H=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight),y=(w.scrollY||w.pageYOffset||0);if(y<40||H<=w.innerHeight+200)return;
+ var pc=(y+w.innerHeight)/H*100,id=c[1];if(pc>=25)ev("Baja25",{producto:id});if(pc>=50)ev("Baja50",{producto:id});if(pc>=75)ev("Baja75",{producto:id});if(pc>=97)ev("Baja100",{producto:id});}catch(e){}},300);}
+var F={cNom:"PagoNombre",cTel:"PagoTel",cDep:"PagoDepto",cCiu:"PagoCiudad",cDir:"PagoDireccion"};
+function val(id){var e=d.getElementById(id);return e?String(e.value||"").trim():null;}
+function campos(){try{if(cur()[0]!=="c")return;var ok=true;for(var id in F){var v=val(id);if(v===null)continue;if(v)ev(F[id]);else ok=false;}if(ok&&val("cNom")!==null)ev("PagoDatosCompletos");}catch(e){}}
+d.addEventListener("change",function(e){try{if(cur()[0]!=="c")return;var t=e.target;if(t&&t.id==="cBump"&&t.checked)ev("OfertaSumada");campos();}catch(x){}},true);
+d.addEventListener("click",function(e){try{if(cur()[0]!=="c")return;var b=e.target&&e.target.closest&&e.target.closest(".paybtn");if(!b)return;ev("PagoTocoBoton");campos();
+ setTimeout(function(){try{var x=d.querySelector("form .bad input,form .bad select");if(x&&x.id)ev("PagoCampoMal",{campo:x.id});}catch(z){}},700);
+ [1500,6000,12000].forEach(function(ms){setTimeout(function(){try{var bx=d.querySelector("form .tderr"),t=bx&&String(bx.textContent||"").trim();if(t)ev("PagoAviso",{texto:t.slice(0,60)});}catch(z){}},ms);});}catch(x){}},true);
+w.addEventListener("scroll",onScroll,{passive:true});
+w.addEventListener("hashchange",enter);
+if(d.readyState==="complete")enter();else w.addEventListener("load",enter);
+}catch(e){}})();
+</script>
 </body>
 </html>
