@@ -200,6 +200,15 @@ window.TIENDY_CONFIG = {
 })();
 </script>
 <title>Venisse</title>
+<style>
+/* ubicación del cliente en el pedido */
+.f.geo{margin-top:-2px}
+.geob{width:100%;min-height:48px;border:1.5px dashed #9a9a9a;border-radius:12px;background:#fff;color:#111;font:inherit;font-size:14.5px;font-weight:600;padding:10px 14px;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+.geob.ok{border-style:solid;border-color:#1B7F3B;color:#1B7F3B;background:#F1FAF4}
+.geob[disabled]{opacity:.7;cursor:progress}
+.geos{display:block;font-size:12.5px;color:#555;margin-top:6px;line-height:1.45}
+.geos a,.geos button{color:inherit;text-decoration:underline;background:none;border:0;font:inherit;padding:0;cursor:pointer;margin-left:10px}
+</style>
 </head>
 <body>
 
@@ -1369,7 +1378,7 @@ async function tdSubmit(fm,btn){
   { const ti=fm.querySelector("#cTel"); if(ti&&!tdTel(form.cTel)){ ti.parentElement.classList.add("bad"); ti.parentElement.querySelector(".err").textContent="Revisá tu WhatsApp: tiene que ser un celular de Paraguay. Ej.: 0981 123 456"; ti.focus(); return; } }
   const opt=tdOpt(), nm=(form.cNom||"").trim().split(/\s+/);
   const body=Object.assign({items,tel:(form.cTel||"").replace(/[^\d+]/g,""),name:nm[0],lastName:nm.slice(1).join(" ")||undefined,email:/^\S+@\S+\.\S+$/.test((form.cMail||"").trim())?form.cMail.trim():undefined,
-    cityId:form.cCiu||undefined,direction1:form.cDir,direction2:form.cRef||undefined,shippingMethodId:TDS.ship||undefined,metaContext:TD.metaContext(TDS.icId)},opt&&opt.request?opt.request:{});
+    cityId:form.cCiu||undefined,direction1:form.cDir,direction2:(function(){ var r=String(form.cRef||"").trim().slice(0,140), g=form.cGeo; return (r+(g?(r?" · ":"")+"Mapa: https://maps.google.com/?q="+g.lat+","+g.lng:""))||undefined; })(),deliveryLocation:(form.cGeo?{lat:form.cGeo.lat,lng:form.cGeo.lng,source:"GPS",accuracyM:form.cGeo.acc}:undefined),shippingMethodId:TDS.ship||undefined,metaContext:TD.metaContext(TDS.icId)},opt&&opt.request?opt.request:{});
   if(body.viaPagopar===undefined) body.viaPagopar=false;
   { const cp=tdCoupon();
     if(cp&&TDS.cpOk&&!rlTelOk(cp)){ TDS.cpOk=false; say(rlTelMsg(cp)+" Actualizamos el total: revisalo y tocá de nuevo para pedir."); drawSum(); return; }
@@ -2158,7 +2167,23 @@ function viewCheckout(app){
   const eta=el("p","eta"); eta.id="coEta"; eta.setAttribute("aria-live","polite"); fm.append(eta);
   const updEta=()=>{ const d=$("cDep"); const nm=d&&d.selectedIndex>0?d.options[d.selectedIndex].text:""; if(!nm){ eta.textContent=""; return; } const k=nm.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(); const fast=/asuncion|central|capital/.test(k); eta.textContent="Entrega estimada en "+nm+": "+(fast?"24 a 48":"48 a 72")+" horas hábiles. Envío gratis."; };
   fm.addEventListener("change",updEta); setTimeout(updEta,0);
-  fm.append(fld("cDir","Dirección","text","Calle, número, barrio"), fld("cRef","Referencia (opcional)","text","Ej.: frente a la farmacia"));
+  fm.append(fld("cDir","Dirección","text","Calle, número, barrio"), (function(){
+    /* ubicación en el mapa (opcional): ayuda al repartidor a llegar */
+    const gd=el("div","f geo"), gb=el("button","geob"), gs=el("span","geos"); gb.type="button";
+    const tk=n=>{ try{ if(window.fbq) window.fbq("trackCustom",n); }catch(e){} };
+    const draw=msg=>{ const g=form.cGeo; gb.disabled=false; gb.classList.toggle("ok",!!g); gb.textContent=g?"✓ Ubicación compartida":"📍 Compartir mi ubicación (opcional)"; gs.textContent="";
+      if(msg){ gs.textContent=msg; return; }
+      if(g){ gs.append("Listo: el repartidor va a ver tu punto en el mapa."); const a=el("a",null,"Ver en el mapa"); a.href="https://maps.google.com/?q="+g.lat+","+g.lng; a.target="_blank"; a.rel="noopener"; const q=el("button",null,"Quitar"); q.type="button"; q.addEventListener("click",()=>{ form.cGeo=null; draw(); }); gs.append(a,q); }
+      else gs.textContent="Tocá el botón y aceptá el permiso. Así el repartidor te encuentra más fácil."; };
+    gb.addEventListener("click",()=>{
+      if(!navigator.geolocation){ draw("Desde acá no se puede compartir la ubicación. Podés seguir igual: escribí tu dirección y una referencia."); return; }
+      gb.disabled=true; gb.textContent="Buscando tu ubicación…";
+      navigator.geolocation.getCurrentPosition(p=>{ const c=p.coords||{}, acc=Math.round(c.accuracy||0);
+        if(!(Math.abs(c.latitude)<=90&&Math.abs(c.longitude)<=180)||acc>1500){ form.cGeo=null; tk("UbicacionError"); draw("Tu ubicación no salió precisa. Prendé el GPS y probá de nuevo, o seguí igual escribiendo tu dirección."); return; }
+        form.cGeo={lat:+c.latitude.toFixed(6),lng:+c.longitude.toFixed(6),acc:acc}; tk("UbicacionCompartida"); draw(); },
+       e=>{ form.cGeo=null; tk("UbicacionError"); draw(e&&e.code===1?"No diste permiso para ver tu ubicación. Podés seguir igual: escribí tu dirección y una referencia.":"No pudimos encontrar tu ubicación. Podés seguir igual: escribí tu dirección y una referencia."); },
+       {enableHighAccuracy:true,timeout:12000,maximumAge:60000}); });
+    draw(); gd.append(gb,gs); return gd; })(), fld("cRef","Referencia (opcional)","text","Ej.: frente a la farmacia"));
   const bid=BUMP.id;
   if(bid){ const bp=byId[bid], base=bumpBase(), nm=bp.short||bp.name, aparte=packPrice(bp,1), ahorro=aparte-BUMP.price;
     /* Oferta del pedido: grande y clara. Los dos precios son reales: lo que sale comprado aparte y lo que sale sumado a este pedido. */
