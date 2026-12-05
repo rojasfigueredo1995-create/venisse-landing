@@ -2547,7 +2547,8 @@ setInterval(txt,700);txt();
 /* celular: packs y botones antes de la descripcion; pestaña de la ruleta chica y abajo */
 @media (max-width:760px){
 .pinfo.il>.kicker{order:1}.pinfo.il>h1{order:2}.pinfo.il>.ilprice,.pinfo.il>.lbl,.pinfo.il>.tones{order:3}.pinfo.il>.bundle{order:4}.pinfo.il>.ilbuy{order:5}.pinfo.il>.ilcart{order:6}.pinfo.il>.ilead{order:7;margin-top:22px}.pinfo.il>.ildots{order:8}.pinfo.il>.ildel{order:9}.pinfo.il>.ilg{order:10}
-.rltab,.rltab.promo{top:auto;bottom:84px;padding:7px 11px 7px 9px;gap:6px}
+.rltab,.rltab.promo{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:7px 11px 7px 9px;gap:6px}
+#mbar:not([hidden])~.rltab{bottom:84px}
 .rltab .rlt{font-size:0;line-height:1}
 .rltab .rlt b{font-size:12.5px}
 }
