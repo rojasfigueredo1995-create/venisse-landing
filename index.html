@@ -2517,5 +2517,31 @@ document.addEventListener("input",function(e){var x=e.target;if(x&&(x.id==="cTel
 document.addEventListener("change",function(e){var x=e.target;if(x&&x.id==="cTel"){clearTimeout(tm);tm=setTimeout(enviar,1500);}},true);
 }catch(e){}})();
 </script>
+<script>
+(function(){try{
+var ok=false,M=null;
+function txt(){try{var b=document.getElementById("cardBtn");if(!b)return;var t=b.querySelector("b"),s=b.querySelector("span");
+if(t&&/^PAGAR AHORA( ·|$)/.test(t.textContent))t.textContent=t.textContent.replace(/^PAGAR AHORA/,"PAGAR AHORA CON TARJETA");
+if(s&&/^Pago seguro con tarjeta/.test(s.textContent))s.textContent=s.textContent.replace(/^Pago seguro con tarjeta/,"Pago online ahora, 100% seguro");}catch(e){}}
+function cerrar(){if(M){M.remove();M=null;}}
+function abrir(b){cerrar();var s=b.querySelector("span"),p=s&&(s.textContent.match(/Gs\.\s?[\d.]+/)||[])[0];
+M=document.createElement("div");M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");
+M.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px;font:inherit";
+var c=document.createElement("div");c.style.cssText="background:#fff;color:#1c1c1c;border-radius:18px;max-width:420px;width:100%;padding:22px 20px 18px;box-shadow:0 12px 40px rgba(0,0,0,.3);margin-bottom:max(8px,env(safe-area-inset-bottom))";
+function el(t,css,x){var e=document.createElement(t);e.style.cssText=css;e.textContent=x;return e;}
+c.append(el("b","display:block;font-size:19px;line-height:1.25;margin-bottom:10px","Vas a pagar ahora con tu tarjeta"+(p?" · "+p:"")),
+el("p","margin:0 0 8px;font-size:15px;line-height:1.45","El pago se hace ahora, por internet, en una página segura. Podés usar tarjeta de débito o de crédito."),
+el("p","margin:0 0 16px;font-size:15px;line-height:1.45","Si preferís pagar en efectivo cuando te llega el pedido, elegí pago al recibir."));
+var si=el("button","display:block;width:100%;border:0;border-radius:12px;padding:15px 12px;font:inherit;font-size:16px;font-weight:700;background:#1c1c1c;color:#fff;cursor:pointer;margin-bottom:10px","SÍ, PAGAR AHORA CON TARJETA");si.type="button";
+var no=el("button","display:block;width:100%;border:1.5px solid #1c1c1c;border-radius:12px;padding:14px 12px;font:inherit;font-size:16px;font-weight:700;background:#fff;color:#1c1c1c;cursor:pointer","PREFIERO PAGAR AL RECIBIR");no.type="button";
+si.addEventListener("click",function(){cerrar();ok=true;try{b.click();}finally{ok=false;}});
+no.addEventListener("click",function(){cerrar();try{var f=b.closest("form"),x=f&&f.querySelector('button[type=submit]');if(x){x.scrollIntoView({block:"center",behavior:"smooth"});x.focus({preventScroll:true});}}catch(e){}});
+M.addEventListener("click",function(e){if(e.target===M)cerrar();});
+c.append(si,no);M.append(c);document.body.append(M);}
+document.addEventListener("click",function(e){try{var b=e.target&&e.target.closest&&e.target.closest("#cardBtn");if(!b||ok||b.disabled)return;e.preventDefault();e.stopImmediatePropagation();abrir(b);}catch(x){}},true);
+window.addEventListener("hashchange",cerrar);
+setInterval(txt,700);txt();
+}catch(e){}})();
+</script>
 </body>
 </html>
