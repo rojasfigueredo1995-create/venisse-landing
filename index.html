@@ -2496,5 +2496,26 @@ w.addEventListener("hashchange",enter);
 if(d.readyState==="complete")enter();else w.addEventListener("load",enter);
 }catch(e){}})();
 </script>
+<script>
+/* Carrito abandonado: cuando hay un WhatsApp válido en el pago, avisa una sola vez a n8n (que espera 5 minutos y mira si se hizo el pedido). Aislado: si algo falla, la página sigue igual. */
+(function(){try{
+var U="https://rojassfigg.app.n8n.cloud/webhook/carrito-venisse",T="venisse",K="vn.ca",tm;
+function tel(v){v=String(v||"").replace(/\D/g,"");if(v.indexOf("595")===0)v=v.slice(3);v=v.replace(/^0/,"");return /^9[6-9]\d{7}$/.test(v)?v:"";}
+function leer(){var S=document.getElementById("sumbox"),its=[],tot="";if(!S)return null;
+[].forEach.call(S.querySelectorAll(".row"),function(r){var k=r.children,a=k[0]?k[0].textContent:"",z=k.length?k[k.length-1].textContent:"";
+if(/(^| )t( |$)/.test(r.className)){tot=z;return;}if(/(^| )e( |$)/.test(r.className))return;
+a=String(a).trim();if(a)its.push({n:a.slice(0,90),p:String(z).replace("✕","").trim().slice(0,30)});});
+return{items:its.slice(0,8),total:String(tot).trim().slice(0,30)};}
+function ya(t){try{var o=JSON.parse(localStorage.getItem(K)||"{}");return o.t===t&&Date.now()-o.at<864e5;}catch(e){return false;}}
+function enviar(){try{if(!/^#checkout/.test(location.hash||""))return;var i=document.getElementById("cTel"),t=tel(i&&i.value);if(!t||ya(t))return;
+var c=leer();if(!c||!c.items.length||!c.total)return;var n=document.getElementById("cNom");
+var d=JSON.stringify({ev:"carrito",store:T,tel:t,name:String(n&&n.value||"").slice(0,60),items:c.items,total:c.total,at:Date.now()});
+var b=new URLSearchParams();b.append("d",d);
+var ok=navigator.sendBeacon?navigator.sendBeacon(U,b):false;if(!ok&&window.fetch)fetch(U,{method:"POST",body:b,mode:"no-cors",keepalive:true}).catch(function(){});
+try{localStorage.setItem(K,JSON.stringify({t:t,at:Date.now()}));}catch(e){}}catch(e){}}
+document.addEventListener("input",function(e){var x=e.target;if(x&&(x.id==="cTel"||x.id==="cNom")){clearTimeout(tm);tm=setTimeout(enviar,4000);}},true);
+document.addEventListener("change",function(e){var x=e.target;if(x&&x.id==="cTel"){clearTimeout(tm);tm=setTimeout(enviar,1500);}},true);
+}catch(e){}})();
+</script>
 </body>
 </html>
