@@ -1838,7 +1838,7 @@ function viewHome(app){
   inn.append(el("p","hk","Cuidado de la piel con Venisse"));
   inn.append(el("h1",null,"Tu piel, más lisa desde el primer uso"));
   inn.append(el("p",null,"Mascarilla de biocolágeno para líneas, arrugas y piel apagada. Envío gratis a todo Paraguay y pagás al recibir."));
-  const b=el("button","btn-w","COMPRAR AHORA"); b.type="button"; b.addEventListener("click",()=>go("productos")); inn.append(b);
+  const b=el("button","btn-w","COMPRAR AHORA"); b.type="button"; b.addEventListener("click",()=>go("p-"+vivos(["mask"])[0])); inn.append(b);
   const bub=el("div","bubs");
   catsOn().forEach(c=>{ const x=el("button","bub"); x.type="button"; const ci=el("span","ci"); ci.append(sceneImg(catProd(c.id),"dark",750,1000)); x.append(ci, el("span",null,c.name)); x.addEventListener("click",()=>{filter=c.id; go("productos");}); bub.append(x); });
   inn.append(bub); if(catsOn().length<2) bub.style.display="none";
@@ -2060,7 +2060,7 @@ function viewProduct(app,id){
     { const G=giftOf(p.id,n); if(G) m.append(el("span","bgift","+ "+G.t+" de regalo")); }
     if(n===2&&p.id==="beevenom") m.append(el("span","bshare","Una para vos y otra para compartir"));
     b.append(m);
-    const r=el("span","bpr"); r.append(cmpEl(p,n), el("b",null,gs(packPrice(p,n)))); b.append(r);
+    const r=el("span","bpr"); r.append(n>1?el("s",null,gs(p.price*n)):cmpEl(p,n), el("b",null,gs(packPrice(p,n)))); b.append(r);
     b.addEventListener("click",()=>{sel.n=n;sel.touched=true;rerenderKeep();}); bo.append(b);
     if(sel.n===n&&sel.touched) bo.append(packDetail(p,n));
   });
