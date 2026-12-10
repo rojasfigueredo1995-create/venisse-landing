@@ -1324,7 +1324,7 @@ function tdCheckoutFields(fm){
       cb.addEventListener("click",()=>{ form.pago=card.id; drawSum(); if(fm.requestSubmit) fm.requestSubmit(); else fm.dispatchEvent(new Event("submit",{cancelable:true})); });
       sub.after(cb); }
   }
-  const n=fm.querySelector(".note:last-child"); if(n) n.textContent="Tu pedido llega directo a la tienda. Te escribimos por WhatsApp para confirmar.";
+  const n=[...fm.querySelectorAll("p.note")].pop(); if(n) n.textContent="Tu pedido llega directo a la tienda. Te escribimos por WhatsApp para confirmar.";
   const err=el("p","err tderr"); err.setAttribute("role","alert"); fm.append(err);
   TDS.icId=TD.event("InitiateCheckout",tdContents(tdItems()));
 }
