@@ -2492,11 +2492,11 @@ form .ienv{margin-top:4px}
       old.hidden=true; old.after(top); }
     /* el detalle completo va después de los botones de pago, para quien quiera leerlo */
     if(!fm) return; var anc=document.getElementById("cardBtn")||fm.querySelector('button[type=submit]'); if(!anc) return;
-    var card=conTarjeta(), sig=(card?"1":"0")+(function(){ try{ var so=((TDS.store&&TDS.store.paymentOptions)||[]).find(function(o){ return o.kind==="stripe"; }); return so&&so.adjustment?String(so.adjustment.bps):""; }catch(e){ return ""; } })(), box=fm.querySelector(".ienv"); if(box&&box.dataset.sig===sig&&anc.nextElementSibling===box) return; if(box) box.remove();
+    var card=conTarjeta(), sig=(card?"1":"0")+(function(){ var c=document.getElementById("cardBtn"); return c&&c.dataset&&c.dataset.pct?c.dataset.pct:""; })(), box=fm.querySelector(".ienv"); if(box&&box.dataset.sig===sig&&anc.nextElementSibling===box) return; if(box) box.remove();
     box=document.createElement("ul"); box.className="ienv"; box.dataset.sig=sig; box.setAttribute("aria-label","Detalle de envío y pago");
     box.append(fila("truck","Envío gratis a todo Paraguay","Asunción y Central: 24 a 48 horas hábiles. Interior: 48 a 72 horas hábiles."),
                fila("cash","Pagás al recibir (contra entrega)","En efectivo, cuando el pedido llega a tu casa. Si preferís transferir, avisanos por WhatsApp cuando te escribimos para confirmar y te pasamos los datos."));
-    if(card){ var pc=0; try{ var so=((TDS.store&&TDS.store.paymentOptions)||[]).find(function(o){ return o.kind==="stripe"; }); if(so&&so.adjustment&&so.adjustment.bps<0) pc=Math.round(-so.adjustment.bps/100); }catch(e){}
+    if(card){ var cbx=document.getElementById("cardBtn"), pc=cbx&&cbx.dataset&&cbx.dataset.pct?(parseInt(cbx.dataset.pct,10)||0):0;
       box.append(fila("card",pc?"Con tarjeta: "+pc+"% de descuento y llega más rápido":"Con tarjeta llega más rápido","Tu pedido queda pago y confirmado al instante: sale primero y el delivery solo te lo entrega.")); }
     box.append(fila("chat","Te escribimos por WhatsApp","Confirmamos tu pedido con vos antes de enviarlo."));
     anc.after(box); }
