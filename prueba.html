@@ -2149,7 +2149,7 @@ let bump=false, form={};
 /* Extra opcional del pedido: envío exprés + paquete seguro, un solo precio. Viaja como una línea más del pedido.
    Solo aparece si la tienda tiene un producto con este nombre exacto. */
 let xpOn=false; const XPRS={n:"Envío exprés + Paquete seguro",short:"Envío exprés + paquete seguro",price:15000,
-  d:"Tu pedido se prepara primero y sale en el primer envío. Si se pierde o llega dañado, te mandamos otro sin costo."};
+  d:"Tu pedido sale primero. Si se pierde o llega dañado, te mandamos otro sin costo."};
 function xpOk(){ try{ return !!(TDS.ready&&TDS.map&&TDS.map.xp&&!tdSinStock(TDS.map.xp)); }catch(e){ return false; } }
 function xpPrice(){ try{ const it=TDS.map.xp.item, v=it&&Number(it.salePrice||it.price); if(v>0) return v; }catch(e){} return XPRS.price; }
 function lineTotal(l){ return l.special!=null? l.special : packPrice(byId[l.id],l.n); }
@@ -2608,10 +2608,11 @@ setInterval(txt,700);txt();
 .xpo[hidden]{display:none}
 .xpo.on{border-color:#4E1624;background:#FBF3F0}
 .xpo input{width:22px;height:22px;margin:1px 0 0;accent-color:#4E1624}
-.xpo .xpt{display:flex;flex-direction:column;gap:4px}
-.xpo .xpt b{font-size:15.5px;color:#4E1624;line-height:1.25}
-.xpo .xpt span{font-size:13.5px;color:#704E4A;line-height:1.4}
-.xpo .xpp{font-size:15.5px;color:#4E1624;white-space:nowrap}
+.xpo .xpt{display:contents}
+.xpo input{grid-column:1;grid-row:1}
+.xpo .xpt b{grid-column:2;grid-row:1;font-size:15.5px;color:#4E1624;line-height:1.25}
+.xpo .xpt span{grid-column:2 / 4;grid-row:2;font-size:13.5px;color:#704E4A;line-height:1.4}
+.xpo .xpp{grid-column:3;grid-row:1;font-size:15.5px;color:#4E1624;white-space:nowrap}
 /* pestaña de la ruleta: al bajar por la página queda solo el ícono, para no tapar el texto */
 @media (max-width:860px){.rltab.mini .rlt{display:none}.rltab.mini{padding:8px 9px 8px 8px}}
 </style>
