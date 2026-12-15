@@ -1165,6 +1165,8 @@ function tdMatch(list){
   if(typeof BUMPS!=="undefined") Object.entries(BUMPS).forEach(([k,b])=>{ const t=find("bump-"+k,b.n); if(t) TDS.map["bump-"+k]={productId:t.id,slug:t.slug,img:TD.imageOf(t),skus:t.skus||null,item:t,bump:true}; });
   /* Regalos de los packs que existen como producto en la tienda (van dentro de un combo): solo por su código fijo. */
   Object.keys(ids).filter(k=>k.startsWith("gift-")).forEach(k=>{ const t=list.find(x=>String(x.id)===String(ids[k])); if(t) TDS.map[k]={productId:t.id,slug:t.slug,img:TD.imageOf(t),skus:t.skus||null,item:t,gift:true}; });
+  /* Extra "envío exprés + paquete seguro": por nombre exacto. */
+  try{ const kx=norm(XPRS.n), t=list.find(x=>norm(x.name)===kx); if(t) TDS.map.xp={productId:t.id,slug:t.slug,img:null,skus:t.skus||null,item:t,extra:true}; }catch(e){}
 }
 /* ¿La tienda dice que este producto no se puede comprar ahora? (sin stock, pausado o no disponible) */
 const tdOut=st=>/AGOTAD|SIN.?STOCK|OUT.?OF|INACTIV|ARCHIV|BORRADOR|PAUSAD/i.test(String(st||""));
@@ -1191,6 +1193,7 @@ function skuFor(id,tone){
 }
 function tdItems(){
   const lines=cart.map(l=>({id:l.id,tone:l.tone,n:l.n})); if(bump&&BUMP.id&&TDS.map["bump-"+BUMP.id]) lines.push({id:"bump-"+BUMP.id,tone:null,n:1});
+  if(xpOn&&xpOk()) lines.push({id:"xp",tone:null,n:1});
   if(lines.some(l=>!TDS.map[l.id])) return null;
   /* El regalo del pack viaja como una línea más del pedido: la tienda lo cobra dentro del combo (precio del pack) y queda anotado en el pedido. */
   /* Si dos packs del carrito llevan el mismo regalo, la tienda arma un solo combo con ese producto: se manda la cantidad menor, así nunca cobra un regalo.
@@ -1392,12 +1395,12 @@ async function tdSubmit(fm,btn){
     const r=await TD.checkout(body,ckKey);
     const dep=TDS.cities&&TDS.cities.departments.find(d=>d.code===form.cDep);
     const its=cart.map(l=>({id:l.id,n:l.n,tone:l.tone||null})), bid=bump&&BUMP.id||null;
-    last={fresh:true,total:r.total,orderId:r.id,token:r.publicToken,tracking:r.trackingUrl,status:r.status,opt,name:form.cNom,tel:form.cTel,dep:dep?dep.name:"",pago:"td",items:its,bumpId:bid,body,extra:[]};
-    try{ localStorage.setItem("vn.lastOrder",JSON.stringify({token:r.publicToken,id:r.id,name:form.cNom,tel:form.cTel,items:its,bumpId:bid,dep:last.dep,at:Date.now()})); }catch(e){}
+    last={fresh:true,total:r.total,orderId:r.id,token:r.publicToken,tracking:r.trackingUrl,status:r.status,opt,name:form.cNom,tel:form.cTel,dep:dep?dep.name:"",pago:"td",items:its,bumpId:bid,xp:!!(xpOn&&xpOk()),body,extra:[]};
+    try{ localStorage.setItem("vn.lastOrder",JSON.stringify({token:r.publicToken,id:r.id,name:form.cNom,tel:form.cTel,items:its,bumpId:bid,xp:last.xp,dep:last.dep,at:Date.now()})); }catch(e){}
     tdPurchase(r);
     if(body.couponCode){ const pz=rlGet(); if(pz) last.prize={t:pz.t,gift:pz.gift||""}; rlUsed(r.id); }
     tdOrdLink();
-    cart=[]; bump=false; saveCart(); ckSig=null;
+    cart=[]; bump=false; xpOn=false; saveCart(); ckSig=null;
     if(opt&&opt.kind==="stripe"){ const p=await TD.pay(r.publicToken,location.origin+location.pathname+"#gracias"); const u=p&&(p.url||p.checkoutUrl||p.redirectUrl); if(u){ location.href=u; return; } }
     go("gracias");
   }catch(e){
@@ -1464,7 +1467,7 @@ async function tdUpsell(w){
 async function tdRestoreThanks(){
   let s=null; try{ s=JSON.parse(localStorage.getItem("vn.lastOrder")||"null"); }catch(e){}
   if(!s||!s.token||!TD.on) return false;
-  try{ const o=await TD.order(s.token); last={total:o.total,orderId:o.id,token:s.token,tracking:o.trackingUrl,status:o.status,opt:null,name:s.name,tel:s.tel,dep:s.dep||"",pago:"td",items:s.items||[],bumpId:s.bumpId||null,extra:[]}; return true; }catch(e){ return false; }
+  try{ const o=await TD.order(s.token); last={total:o.total,orderId:o.id,token:s.token,tracking:o.trackingUrl,status:o.status,opt:null,name:s.name,tel:s.tel,dep:s.dep||"",xp:!!s.xp,pago:"td",items:s.items||[],bumpId:s.bumpId||null,extra:[]}; return true; }catch(e){ return false; }
 }
 
 /* ---------- Ruleta de premios ----------
@@ -2143,8 +2146,14 @@ function undBlock(app,p){ const k=UNDMAP[p.id], U=UND[k]; if(!U) return;
   i.append(g); if(U.n) i.append(el("p","undn",U.n)); app.append(s); }
 function rerenderKeep(){ const y=window.scrollY; route(); window.scrollTo(0,y); }
 let bump=false, form={};
+/* Extra opcional del pedido: envío exprés + paquete seguro, un solo precio. Viaja como una línea más del pedido.
+   Solo aparece si la tienda tiene un producto con este nombre exacto. */
+let xpOn=false; const XPRS={n:"Envío exprés + Paquete seguro",short:"Envío exprés + paquete seguro",price:15000,
+  d:"Tu pedido se prepara primero y sale en el primer envío. Si se pierde o llega dañado, te mandamos otro sin costo."};
+function xpOk(){ try{ return !!(TDS.ready&&TDS.map&&TDS.map.xp&&!tdSinStock(TDS.map.xp)); }catch(e){ return false; } }
+function xpPrice(){ try{ const it=TDS.map.xp.item, v=it&&Number(it.salePrice||it.price); if(v>0) return v; }catch(e){} return XPRS.price; }
 function lineTotal(l){ return l.special!=null? l.special : packPrice(byId[l.id],l.n); }
-function cartTotal(){ return cart.reduce((a,l)=>a+lineTotal(l),0) + (bump&&BUMP.id?BUMP.price:0); }
+function cartTotal(){ return cart.reduce((a,l)=>a+lineTotal(l),0) + (bump&&BUMP.id?BUMP.price:0) + (xpOn&&xpOk()?xpPrice():0); }
 const BUMPS={"cepillo": {"n": "Cepillo de masaje facial · Precio especial en tu pedido", "why": "Un masaje suave de pocos minutos para sumar a tu rutina.", "pk": "Para qué sirve", "pts": ["Para masajear el rostro con pasadas suaves, de abajo hacia arriba.", "Se usa en seco, sobre la piel limpia, antes de ponerte la mascarilla.", "Cerdas suaves y forma curva que sigue el rostro. Se usa con una sola mano."], "vid": "cepillo-uso", "cap": "Así se usa: pasadas suaves hacia arriba", "ap": "Precio normal"}};
 const BUMP_FOR={"mask": "cepillo"};
 /* Una oferta solo se ofrece si su producto sigue a la venta y, con la tienda conectada, si la oferta existe en la tienda. */
@@ -2211,6 +2220,12 @@ function viewCheckout(app){
     cb.addEventListener("change",()=>{ bump=cb.checked; bl.classList.toggle("on",bump); lab(); drawSum(); }); lab(); cta.append(cb,ct);
     bl.append(th,tx,cmp,mb,more,cta); fm.append(bl);
   }
+  /* Extra opcional: envío exprés + paquete seguro. Desmarcado; se muestra solo si la tienda lo tiene. */
+  { const xl=el("label","xpo"); xl.id="xpOpt"; xl.hidden=!xpOk(); const xc=el("input"); xc.type="checkbox"; xc.id="cXp"; xc.checked=xpOn;
+    const xt=el("span","xpt"); xt.append(el("b",null,XPRS.short.charAt(0).toUpperCase()+XPRS.short.slice(1)), el("span",null,XPRS.d));
+    const xe=el("strong","xpp","+ "+gs(xpPrice()));
+    xc.addEventListener("change",()=>{ xpOn=xc.checked; xl.classList.toggle("on",xpOn); drawSum(); }); xl.classList.toggle("on",xpOn);
+    xl.append(xc,xt,xe); fm.append(xl); }
   const pay=el("fieldset","paysel"); pay.style.border="0"; pay.style.padding="0"; pay.style.margin="0"; pay.append(el("legend","lbl","Forma de pago"));
   [["ce","Pago contra entrega","Pagás cuando recibís el pedido. Disponible en todo Paraguay."],["tr","Transferencia bancaria","Te pasamos los datos por mensaje al confirmar. En Asunción podés transferir al recibir."]].forEach(([v,t,d],i)=>{const l=el("label");const r=el("input");r.type="radio";r.name="pago";r.value=v;r.checked=(form.pago||"ce")===v;r.addEventListener("change",()=>{form.pago=v;});const x=el("span");x.append(el("b",null,t),el("span",null,d));l.append(r,x);pay.append(l);});
   fm.append(pay);
@@ -2231,8 +2246,10 @@ function viewCheckout(app){
 function drawSum(){
   const S=$("sumbox"); if(!S) return; S.textContent=""; S.append(el("span","lbl","Tu pedido"));
   const rmx=(name,fn)=>{const b=el("button","rmx","✕");b.type="button";b.title="Quitar";b.setAttribute("aria-label","Quitar "+name+" del pedido");b.addEventListener("click",fn);return b;};
-  cart.forEach((l,ix)=>{const p=byId[l.id];const r=el("div","row");const pr=el("span","pz",gs(lineTotal(l)));pr.append(rmx(p.short,()=>{cart.splice(ix,1);saveCart(); if(!cart.length){bump=false;route();} else drawSum();}));r.append(el("span",null,p.short+(l.tone?" · "+l.tone:"")+" × "+l.n+(giftOf(l.id,l.n)?" + "+giftOf(l.id,l.n).t+" de regalo":"")),pr);S.append(r);});
+  cart.forEach((l,ix)=>{const p=byId[l.id];const r=el("div","row");const pr=el("span","pz",gs(lineTotal(l)));pr.append(rmx(p.short,()=>{cart.splice(ix,1);saveCart(); if(!cart.length){bump=false;xpOn=false;route();} else drawSum();}));r.append(el("span",null,p.short+(l.tone?" · "+l.tone:"")+" × "+l.n+(giftOf(l.id,l.n)?" + "+giftOf(l.id,l.n).t+" de regalo":"")),pr);S.append(r);});
   if(bump&&BUMP.id){const r=el("div","row");const pr=el("span","pz",gs(BUMP.price));pr.append(rmx(byId[BUMP.id].short||byId[BUMP.id].name,()=>{bump=false;const cb=$("cBump");if(cb){cb.checked=false;cb.dispatchEvent(new Event("change"));}drawSum();}));r.append(el("span",null,(byId[BUMP.id].short||byId[BUMP.id].name)+" × 1 · precio especial"),pr);S.append(r);}
+  { const xl=$("xpOpt"); if(xl){ xl.hidden=!xpOk(); if(!xpOk()) xpOn=false; const xe=xl.querySelector(".xpp"); if(xe) xe.textContent="+ "+gs(xpPrice()); const xc=$("cXp"); if(xc&&xc.checked!==xpOn) xc.checked=xpOn; xl.classList.toggle("on",xpOn); } }
+  if(xpOn&&xpOk()){const r=el("div","row");const pr=el("span","pz",gs(xpPrice()));pr.append(rmx(XPRS.short,()=>{xpOn=false;drawSum();}));r.append(el("span",null,XPRS.short),pr);S.append(r);}
   const e=el("div","row e");e.append(el("span",null,"Envío"),el("span",null,"Gratis"));S.append(e);
   const t=el("div","row t");t.append(el("span",null,"Total al recibir"),el("span",null,gs(cartTotal())));S.append(t);
   /* un solo total: "Total a pagar" y el botón de tarjeta cambian en el mismo instante que el resumen; la tienda lo confirma enseguida */
@@ -2307,7 +2324,7 @@ function viewThanks(app){
   w.append(el("span","tok","✓ Pedido recibido"+(last.orderId?" · N.º "+last.orderId:"")), el("h1",null,"¡Gracias, "+((last.name||"").trim().split(" ")[0])+"!"));
   w.append(el("p",null,"Recibimos tu pedido por "+gs(last.total)+(last.pago==="td"?(last.opt&&last.opt.label?". Forma de pago: "+last.opt.label+".":"."):last.pago==="tr"?". Te enviamos los datos para la transferencia al confirmar.":". Lo pagás al recibir.")));
   { const c=el("div","tcard"); c.id="tCard"; const row=(a,b2,k)=>{ const r=el("div","row"+(k?" "+k:"")); r.append(el("span",null,a),el("span",null,b2)); c.append(r); };
-    thanksLines().forEach(l=>row(l.name,"× "+l.n));
+    thanksLines().forEach(l=>row(l.name,"× "+l.n)); if(last.xp) row(XPRS.short.charAt(0).toUpperCase()+XPRS.short.slice(1),"× 1");
     row("Envío","Gratis"); row(thanksPaid()?"Total":"Total a pagar al recibir",gs(last.total),"t");
     c.append(el("span","tm","Entrega estimada: "+(["asuncion","central","capital"].includes(norm(last.dep))?"24 a 48 horas hábiles.":"48 a 72 horas hábiles.")+" Te escribimos al "+last.tel+" para coordinar."));
     w.append(c); }
@@ -2585,6 +2602,16 @@ setInterval(txt,700);txt();
 .bump.open .bmore{display:flex}
 .bump .bcta{grid-area:c;margin:8px 12px 12px;min-height:52px}
 }
+
+/* extra opcional: envío exprés + paquete seguro */
+.xpo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start;margin:14px 0 0;padding:14px;border:1.5px solid #E7D3CC;border-radius:16px;background:#fff;cursor:pointer}
+.xpo[hidden]{display:none}
+.xpo.on{border-color:#4E1624;background:#FBF3F0}
+.xpo input{width:22px;height:22px;margin:1px 0 0;accent-color:#4E1624}
+.xpo .xpt{display:flex;flex-direction:column;gap:4px}
+.xpo .xpt b{font-size:15.5px;color:#4E1624;line-height:1.25}
+.xpo .xpt span{font-size:13.5px;color:#704E4A;line-height:1.4}
+.xpo .xpp{font-size:15.5px;color:#4E1624;white-space:nowrap}
 /* pestaña de la ruleta: al bajar por la página queda solo el ícono, para no tapar el texto */
 @media (max-width:860px){.rltab.mini .rlt{display:none}.rltab.mini{padding:8px 9px 8px 8px}}
 </style>
