@@ -1378,7 +1378,7 @@ async function tdSum(S){
     row("Total",gs(q.total),"t");
     const ct=document.getElementById("coTot"); if(ct) ct.querySelector("b").textContent=gs(q.total);
     const card=((TDS.store&&TDS.store.paymentOptions)||[]).find(o=>o.kind==="stripe"), cbtn=document.getElementById("cardBtn");
-    if(card&&cbtn&&!(opt&&opt.kind==="stripe")){ TD.quote(Object.assign({},base,{viaStripe:true,customPaymentMethodId:undefined},TDS.ship?{shippingMethodId:TDS.ship}:{})).then(c=>{ const sp=cbtn.querySelector("span"); if(sp&&c&&c.total) sp.textContent="Pago seguro con tarjeta · "+gs(c.total); }).catch(()=>{}); }
+    if(card&&cbtn&&!(opt&&opt.kind==="stripe")){ TD.quote(Object.assign({},base,{viaStripe:true,customPaymentMethodId:undefined},TDS.ship?{shippingMethodId:TDS.ship}:{})).then(c=>{ if(seq!==tdQuoteSeq) return; const sp=cbtn.querySelector("span"); if(sp&&c&&c.total) sp.textContent="Pago seguro con tarjeta · "+gs(c.total); }).catch(()=>{}); }
     if(q.stockIssues&&q.stockIssues.length) S.append(el("p","note stockw","⚠️ Hay un producto con stock limitado para esa cantidad. Bajá la cantidad o elegí otro."));
   }catch(e){}
 }
@@ -2471,7 +2471,7 @@ form .ienv{margin-top:4px}
     /* arriba, una sola franja: así el nombre y el WhatsApp se ven enseguida y nada distrae de completar el pedido */
     var z=zona(), top=L.querySelector(".ienvt");
     if(!top||top.dataset.z!==z){ if(top) top.remove(); top=document.createElement("ul"); top.className="ienvt"; top.dataset.z=z; top.setAttribute("aria-label","Envío y pago");
-      [["truck","Envío gratis"],["cash",z==="coord"?"Pago a coordinar":(z==="cod"?"Pagás al recibir":"No pagás nada ahora")],["clock",z==="coord"?"48 a 72 h":(z==="cod"?"24 a 48 h":"24 a 72 h")]].forEach(function(x){ var li=document.createElement("li"); li.innerHTML=I[x[0]]; li.append(document.createTextNode(x[1])); top.append(li); });
+      [["truck","Envío gratis"],["cash",z==="coord"?"Pago a coordinar":(z==="cod"?"Pagás al recibir":"Sin pagar ahora")],["clock",z==="coord"?"48 a 72 h":(z==="cod"?"24 a 48 h":"24 a 72 h")]].forEach(function(x){ var li=document.createElement("li"); li.innerHTML=I[x[0]]; li.append(document.createTextNode(x[1])); top.append(li); });
       old.hidden=true; old.after(top); }
     /* el detalle completo va después de los botones de pago, para quien quiera leerlo */
     if(!fm) return; var anc=document.getElementById("cardBtn")||fm.querySelector('button[type=submit]'); if(!anc) return;
