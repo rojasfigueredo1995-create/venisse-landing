@@ -1322,6 +1322,7 @@ function tdCheckoutFields(fm){
     const tot=el("div","cotot"); tot.id="coTot"; tot.append(el("span",null,"Total a pagar"), el("b",null,"—")); sub.before(tot);
     { const tc=el("p","telchk"); tc.id="telChk"; tc.setAttribute("aria-live","polite"); tot.before(tc); const ti=fm.querySelector("#cTel"), up=()=>tdTelChk(tc,ti.value); if(ti){ ti.addEventListener("input",up); up(); } }
     mk(sub,"truck","PEDIR AHORA · PAGO AL RECIBIR",(cod.label||"Contra entrega")+" · Envío gratis");
+    if(!fm.querySelector(".trhint")){ const th=el("p","trhint"); th.append(el("b",null,"¿Preferís transferir? "), document.createTextNode("Hacé tu pedido acá. Nuestra vendedora te escribe por WhatsApp para confirmarlo y pasarte los datos.")); sub.before(th); }
     sub.addEventListener("click",()=>{ form.pago=cod.id; });
     if(card){ const cb=el("button"); cb.type="button"; const pct=card.adjustment&&card.adjustment.bps<0?Math.round(-card.adjustment.bps/100):0;
       mk(cb,"card","PAGAR AHORA"+(pct?" · "+pct+"% OFF":""),"Pago seguro con tarjeta"); cb.id="cardBtn"; cb.dataset.pct=String(pct);
@@ -1366,7 +1367,7 @@ async function tdSum(S){
     if(cpMsg) S.append(el("p","note stockw",cpMsg));
     const pa=q.paymentAdjustment&&typeof q.paymentAdjustment==="object"?Number(q.paymentAdjustment.amount)||0:Number(q.paymentAdjustment)||0;
     if(pa) row(pa<0?"Descuento por forma de pago":"Recargo por forma de pago",(pa>0?"+ ":"− ")+gs(Math.abs(pa)));
-    row("Envío",q.shippingPrice?gs(q.shippingPrice):"Gratis","e");
+    row("Envío",q.shippingPrice?gs(q.shippingPrice):(xpOn&&xpOk()?"Exprés":"Gratis"),"e");
     row("Total",gs(q.total),"t");
     const ct=document.getElementById("coTot"); if(ct) ct.querySelector("b").textContent=gs(q.total);
     const card=((TDS.store&&TDS.store.paymentOptions)||[]).find(o=>o.kind==="stripe"), cbtn=document.getElementById("cardBtn");
@@ -2050,7 +2051,9 @@ function viewProduct(app,id){
   const R=RUT[p.id]||{}; const tone=()=>p.tones?p.tones[sel.tone]:null;
   const w=el("section","pp gut");
   const HK=HOOK[p.id]||(CONT[p.id]&&R.para?{h:CONT[p.id].q,s:R.para}:null);
-  if(HK){ const hk=el("div","phook"); hk.append(el("p","h",HK.h), el("p","s",HK.s)); const ch=el("div","pchips"); ch.append(el("span","pr",gs(packPrice(p,1))), el("span",null,"Envío gratis"), el("span",null,"Pagás al recibir")); hk.append(ch); w.append(hk); }
+  if(HK){ const hk=el("div","phook"); hk.append(el("p","h",HK.h), el("p","s",HK.s)); const ch=el("div","pchips"); ch.append(el("span","pr",gs(packPrice(p,1))), el("span",null,"Envío gratis"), el("span",null,"Pagás al recibir")); hk.append(ch);
+    { const eb=el("button","pkgo"); eb.type="button"; eb.append(el("b",null,"Elegir mi pack"), el("span",null,"1 kit trae 4 mascarillas")); eb.addEventListener("click",()=>{ const bx=document.querySelector("#app .bundle"); if(bx) bx.scrollIntoView({behavior:"smooth",block:"start"}); }); if(p.id==="mask") hk.append(eb); }
+    w.append(hk); }
   const gal=el("div","pgal"); const main=el("div","main"); gal.append(main); const nImg=IMGN[p.id]||0;
   const usePk=sel.touched&&PACKS.has(p.id); const k0=usePk?-1:0;
   if(PACKS.has(p.id)){ const im=el("img"); im.alt=p.name; if(usePk) packSrc(im,p.id,sel.n); else sceneInto(im,p.id,"hero",0,0,true); main.append(im);
@@ -2079,7 +2082,7 @@ function viewProduct(app,id){
     if(n===2&&p.id==="beevenom") m.append(el("span","bshare","Una para vos y otra para compartir"));
     b.append(m);
     const r=el("span","bpr"); r.append(n>1?el("s",null,gs(p.price*n)):cmpEl(p,n), el("b",null,gs(packPrice(p,n)))); b.append(r);
-    b.addEventListener("click",()=>{sel.n=n;sel.touched=true;rerenderKeep();}); bo.append(b);
+    b.addEventListener("click",()=>{sel.n=n;sel.touched=true; /* si ya está en el carrito, el carrito toma esta misma cantidad */ try{ const cl=cart.find(x=>x.id===p.id&&x.special==null); if(cl&&cl.n!==n){ cl.n=n; saveCart(); } }catch(e){} rerenderKeep();}); bo.append(b);
     if(sel.n===n&&sel.touched) bo.append(packDetail(p,n));
   });
   bx.append(bo); inf.append(bx);
@@ -2263,10 +2266,11 @@ function drawSum(){
   if(bump&&BUMP.id){const r=el("div","row");const pr=el("span","pz",gs(BUMP.price));pr.append(rmx(byId[BUMP.id].short||byId[BUMP.id].name,()=>{bump=false;const cb=$("cBump");if(cb){cb.checked=false;cb.dispatchEvent(new Event("change"));}drawSum();}));r.append(el("span",null,(byId[BUMP.id].short||byId[BUMP.id].name)+" × 1 · precio especial"),pr);S.append(r);}
   { const xl=$("xpOpt"); if(xl){ xl.hidden=!xpOk(); if(!xpOk()) xpOn=false; const xe=xl.querySelector(".xpp"); if(xe) xe.textContent="+ "+gs(xpPrice()); const xc=$("cXp"); if(xc&&xc.checked!==xpOn) xc.checked=xpOn; xl.classList.toggle("on",xpOn); } }
   if(xpOn&&xpOk()){const r=el("div","row");const pr=el("span","pz",gs(xpPrice()));pr.append(rmx(XPRS.short,()=>{xpOn=false;drawSum();}));r.append(el("span",null,XPRS.short),pr);S.append(r);}
-  const e=el("div","row e");e.append(el("span",null,"Envío"),el("span",null,"Gratis"));S.append(e);
+  const e=el("div","row e");e.append(el("span",null,"Envío"),el("span",null,xpOn&&xpOk()?"Exprés":"Gratis"));S.append(e);
   const t=el("div","row t");t.append(el("span",null,"Total al recibir"),el("span",null,gs(cartTotal())));S.append(t);
   /* un solo total: "Total a pagar" y el botón de tarjeta cambian en el mismo instante que el resumen; la tienda lo confirma enseguida */
-  try{ const ct=$("coTot"); if(ct&&!tdCoupon()){ const v=gs(cartTotal()); ct.querySelector("b").textContent=v; const cbn=$("cardBtn"), sp=cbn&&cbn.dataset.pct==="0"&&cbn.querySelector("span"); if(sp&&/Gs\.\s?[\d.]+/.test(sp.textContent)) sp.textContent=sp.textContent.replace(/Gs\.\s?[\d.]+/,v); } }catch(e){}
+  try{ const ct=$("coTot"); if(ct&&!tdCoupon()){ const v=gs(cartTotal()); ct.querySelector("b").textContent=v; const cbn=$("cardBtn"), sp=cbn&&cbn.querySelector("span"), pc=cbn?(parseInt(cbn.dataset.pct,10)||0):0; if(sp&&/Gs\.\s?[\d.]+/.test(sp.textContent)) sp.textContent=sp.textContent.replace(/Gs\.\s?[\d.]+/,gs(Math.round(cartTotal()*(100-pc)/100)));
+    const sbt=document.querySelector("#coTot ~ .paybtn.cod span, .paybtn.cod span"); if(sbt) sbt.textContent=sbt.textContent.replace(/Envío (gratis|exprés)/,xpOn&&xpOk()?"Envío exprés":"Envío gratis"); } }catch(e){}
   if(TDS.ready) tdSum(S);
 }
 let last=null;
@@ -2354,7 +2358,9 @@ function addToCart(id,n,tone){
   saveCart(); openCart();
 }
 function openCart(){ undoBuf=null; drawCart(); $("scrim").hidden=false; $("drawer").hidden=false; document.body.style.overflow="hidden"; setTimeout(()=>{const x=$("drawer").querySelector(".x");x&&x.focus();},30); }
-function closeCart(){ $("scrim").hidden=true; $("drawer").hidden=true; document.body.style.overflow=""; }
+function closeCart(){ $("scrim").hidden=true; $("drawer").hidden=true; document.body.style.overflow="";
+  /* la ficha toma la cantidad que quedó en el carrito: si después toca "Pedir ahora", pide esa misma */
+  try{ if(location.hash.startsWith("#p-")){ const s2=selFor(location.hash); if(s2.touched&&(s2.n!==sel.n||!sel.touched)){ sel=s2; rerenderKeep(); } } }catch(e){} }
 $("scrim").addEventListener("click",closeCart);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("drawer").hidden)closeCart();});
 $("cartBtn").addEventListener("click",openCart);
@@ -2617,6 +2623,12 @@ setInterval(txt,700);txt();
 .bump .bcta{grid-area:c;margin:8px 12px 12px;min-height:52px}
 }
 
+/* texto de transferencia encima del botón de pedido */
+.trhint{margin:12px 0 10px;font-size:13.5px;line-height:1.45;color:#704E4A}
+.trhint b{color:#4E1624}
+/* botón "Elegir mi pack" de la primera pantalla (solo celular) */
+.pkgo{display:none}
+@media (max-width:860px){.pkgo{display:inline-flex;align-items:baseline;gap:8px;margin-top:12px;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid #4E1624;background:#fff;color:#4E1624;font:inherit;cursor:pointer}.pkgo b{font-size:15px}.pkgo span{font-size:13px;color:#704E4A}#app .bundle{scroll-margin-top:96px}}
 /* extra opcional: envío exprés + paquete seguro */
 .xpo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start;margin:14px 0 0;padding:14px;border:1.5px solid #E7D3CC;border-radius:16px;background:#fff;cursor:pointer}
 .xpo[hidden]{display:none}
