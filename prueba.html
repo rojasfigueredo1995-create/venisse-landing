@@ -1633,10 +1633,10 @@ let cart=[]; try{cart=JSON.parse(localStorage.getItem("vn.cart")||"[]")||[];}cat
 const saveCart=()=>{try{localStorage.setItem("vn.cart",JSON.stringify(cart));}catch(e){} $("cartCount").textContent=cart.reduce((a,l)=>a+l.n,0);};
 
 /* marquesina */
-/* temporada navideña: activa hasta el 6 de enero inclusive */
-const XMAS=Date.now()<new Date("2027-01-07T00:00:00-03:00").getTime();
+/* temporada navideña: activa hasta el 4 de enero inclusive */
+const XMAS=Date.now()<new Date("2027-01-05T00:00:00-03:00").getTime();
 if(XMAS){ document.documentElement.classList.add("xmas"); document.title="Venisse · Especial de Navidad"; }
-const pillTxt=["ENVÍO GRATIS | © VENISSE PARAGUAY, 2026","PAGÁS AL RECIBIR | TODO PARAGUAY",XMAS?"ESPECIAL DE NAVIDAD | LLEVÁ 2 Y AHORRÁ":"LLEVÁ 2 Y AHORRÁ | TODO PARAGUAY","LLEVANDO 3 | EL MAYOR AHORRO Y REGALO"];
+const pillTxt=["ENVÍO GRATIS | © VENISSE PARAGUAY, 2026","PAGÁS AL RECIBIR | TODO PARAGUAY",XMAS?"ESPECIAL DE NAVIDAD HASTA EL 4 DE ENERO | LLEVÁ 2 Y AHORRÁ":"LLEVÁ 2 Y AHORRÁ | TODO PARAGUAY","LLEVANDO 3 | EL MAYOR AHORRO Y REGALO"];
 const pt=$("pillTr"); for(let i=0;i<4;i++) pillTxt.forEach(t=>pt.append(el("span",null,t)));
 
 /* fotos (el dueño las sube desde la página) */
