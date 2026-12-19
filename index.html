@@ -619,7 +619,7 @@ footer .logo{color:#fff;font-size:30px}
 .rtile p{margin:2px 0 0;font-size:16px;line-height:1.5;color:#5C1E2D}
 .rsub{margin:0;color:#664744;font-size:15px;letter-spacing:normal}.rsub.big{font-size:17px;margin:-10px 0 18px}
 .rcard{display:grid;grid-template-columns:110px 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.rth{background:var(--soft);min-height:110px;display:grid;place-items:center;overflow:hidden}.rth img{width:100%;height:100%;object-fit:cover}
+.rth{background:var(--soft);min-height:110px;display:grid;place-items:center;overflow:hidden}.rth img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
 .rtx{padding:12px;display:flex;flex-direction:column;gap:5px}
 .rname{color:#4E1624;font-weight:500;font-size:16px;text-decoration:none}
 .rwhy{font-size:14.5px;color:#664744;line-height:1.4}.rprice{font-size:16px;color:#4E1624}
@@ -1733,7 +1733,7 @@ function sceneImage(k,type,W,H){ W=W||1000; H=H||1000; const ids=Array.isArray(k
       (p.bens||[]).slice(0,4).forEach(([t])=>{ x.font=F(500,fs); const L=wrapLines(x,t,MW-fs*1.5).slice(0,2);
         x.strokeStyle="#B8675E"; x.lineWidth=4; x.strokeRect(X+2,Y+fs*0.18,fs*0.8,fs*0.8); x.beginPath(); x.moveTo(X+fs*0.2,Y+fs*0.6); x.lineTo(X+fs*0.42,Y+fs*0.82); x.lineTo(X+fs*0.86,Y+fs*0.28); x.stroke();
         x.fillStyle="#4E1624"; L.forEach(l=>{ x.fillText(l,X+fs*1.4,Y); Y+=fs*1.22; }); Y+=fs*0.55; });
-      const h=fitH(im,W*0.40,H*0.78), w=h*im.width/im.height; x.save(); x.translate(W*0.80,H*0.54); x.rotate(0.2); x.shadowColor="rgba(40,35,30,.28)"; x.shadowBlur=40; x.shadowOffsetX=14; x.shadowOffsetY=22; x.drawImage(im,-w/2,-h/2,w,h); x.restore();
+      let h=fitH(im,W*0.40,H*0.78), w=h*im.width/im.height; const _c=Math.cos(0.2), _s=Math.sin(0.2); let _bw=w*_c+h*_s; const _mx=W*0.36; if(_bw>_mx){ const k=_mx/_bw; w*=k; h*=k; _bw=_mx; } const _cx=Math.min(W*0.80,W*0.95-_bw/2), _cy=(w>h?H*0.70:H*0.54); x.save(); x.translate(_cx,_cy); x.rotate(0.2); x.shadowColor="rgba(40,35,30,.28)"; x.shadowBlur=40; x.shadowOffsetX=14; x.shadowOffsetY=22; x.drawImage(im,-w/2,-h/2,w,h); x.restore();
     } else if(type==="hero"&&ims.length===1){
       /* foto principal: el producto sobre una mesa de mármol claro, pared hielo y luz suave */
       const im=ims[0], cx0=W/2, yT=H*0.70, base=H*0.83;
@@ -1765,7 +1765,7 @@ function sceneImage(k,type,W,H){ W=W||1000; H=H||1000; const ids=Array.isArray(k
       const sc=Math.min(W/sw,H/sh); const dw=sw*sc, dh=sh*sc;
       x.save(); x.globalCompositeOperation="multiply"; x.drawImage(src,sx,sy,sw,sh,(W-dw)/2,(H-dh)/2,dw,dh); x.restore();
     } else if(type==="hero"||type==="dark"||type==="group"){
-      const n=ims.length, cx0=W/2, area=(type==="group"?0.5:0.8)*W, baseY=H*(type==="group"?0.95:0.86), maxH=H*(type==="group"?0.36:(n>1?0.58:0.66));
+      const n=ims.length, cx0=W/2, area=(type==="group"?0.44:0.8)*W, baseY=H*(type==="group"?0.95:0.86), maxH=H*(type==="group"?0.36:(n>1?0.58:0.66));
       circ(cx0,baseY-maxH*0.52,Math.min(W*0.42,maxH*0.78),dark?"rgba(255,255,255,.12)":"#F7EAE5");
       const slot=area/n; const order=n===3?[0,2,1]:[...Array(n).keys()];
       order.forEach(i=>{ const im=ims[i]; const mid=n===3&&i===1; const h=fitH(im,slot*(n>1?1.15:1),maxH*(mid||n<3?1:0.88)); put(im,cx0-area/2+slot*(i+0.5),baseY-(n===3&&!mid?H*0.02:0),h); });
